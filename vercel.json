@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/test-box-model.mjs",
+  "outputDirectory": "public",
+  "functions": { "api/label.js": { "maxDuration": 60 } }
+}

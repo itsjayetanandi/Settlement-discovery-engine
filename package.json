@@ -1,0 +1,11 @@
+{
+  "name": "discovery-engine",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "groq-sdk": "^1.6.0"
+  }
+}
