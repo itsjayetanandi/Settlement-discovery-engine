@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "",
-  "installCommand": "",
-  "outputDirectory": "public"
+  "buildCommand": "node scripts/check-ask.mjs",
+  "outputDirectory": "public",
+  "functions": { "api/ask.js": { "maxDuration": 60 } }
 }

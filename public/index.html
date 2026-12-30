@@ -60,8 +60,11 @@ dialog{border:0;border-left:1px solid var(--line);background:var(--bg);color:var
 .stage{grid-template-columns:minmax(0,1fr) auto}.stage .strip{grid-column:1/-1;grid-row:2}.stage p{grid-column:1/-1}
 table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}td{display:block;border:0;padding:3px 0}td[data-l]::before{content:attr(data-l) ": ";font-weight:600}td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.askq{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}.askq input{flex:1 1 320px;width:auto}.sugg{display:flex;flex-wrap:wrap;gap:8px}.sugg button{font-weight:400;font-size:14px;text-align:left}
+.turn{border-top:1px solid var(--line);padding:22px 0;margin-top:22px}.turn h3{font-size:19px}.turn ul{list-style:none;margin:14px 0;padding:0;max-width:78ch}.turn li{padding:10px 0;border-top:1px solid var(--line)}.turn li p{margin:0 0 4px;max-width:none}.ids button{padding:6px 0;margin-right:14px;min-height:0}.ids button[aria-expanded=true]{font-weight:700}.src{background:var(--tint);padding:12px 14px;margin:8px 0;font-size:15px}
+[hidden]{display:none!important}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('td:not([data-l])')){const h=c.closest('table').tHead;if(h)c.dataset.l=h.rows[0].cells[c.cellIndex]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
-<div class="top"><nav aria-label="Page sections"><b>Discovery engine</b><a href="#findings">Nine answers</a><a href="#journey">Journey</a><a href="#bias">Bias and limits</a><a href="#try">Examples</a><a href="#explore">Reviews</a><a href="#check">Accuracy</a><a href="#run">Instructions</a></nav></div>
+<div class="top"><nav aria-label="Page sections"><b>Discovery engine</b><a href="#ask" id="navAsk" hidden>Ask</a><a href="#findings">Nine answers</a><a href="#journey">Journey</a><a href="#bias">Bias and limits</a><a href="#try">Examples</a><a href="#explore">Reviews</a><a href="#check">Accuracy</a><a href="#run">Instructions</a></nav></div>
 <header id="open"><div class="in">
 <div><h1>Reviews show where users hit friction logging and paying expenses, but they can't show when people expect to be paid back or what happens during the 7 days a split stays open.</h1>
 <p class="lim">Group types are also under-reported: 258 of 356 reviews don't name one.</p></div>
@@ -78,7 +81,7 @@ table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;borde
 <div class="rel"><div><span>Random reviews</span><i class="cells" style="--n:18;--t:20"></i><b>18 of 20</b></div><div><span>Harder reviews</span><i class="cells" style="--n:16;--t:20"></i><b>16 of 20</b></div><div><span>Blind check 1</span><i class="cells low" style="--n:2;--t:10"></i><b>2 of 10</b></div><div><span>Blind check 2</span><i class="cells" style="--n:9;--t:10"></i><b>9 of 10</b></div></div>
 <p class="cap">The prompt was the same in both blind checks, so the rise doesn't show that the AI improved. <button class="t" id="auditGo" style="min-height:0;padding:2px 0;font-size:14px;color:var(--ink)">Read the audit note</button></p></div>
 </div>
-<div class="next"><div><p><strong>What I did next:</strong> in my first 3 calls, I asked when people expected to be paid back, and what happened while the expense stayed open.</p><a href="#findings">Read the nine answers</a><a href="#try">See labelled examples</a></div></div>
+<div class="next"><div><p><strong>What I did next:</strong> in my first 3 calls, I asked when people expected to be paid back, and what happened while the expense stayed open.</p><a href="#ask" id="goAsk" hidden>Ask a question</a><a href="#findings">Read the nine answers</a><a href="#try">See labelled examples</a></div></div>
 </div></header>
 <dialog id="audit" aria-labelledby="auditT"><h2 id="auditT">Audit note</h2>
 <h3>Labels can shift between runs</h3><p>With the same prompt, PS061 moved from Stage 7 to Stage 5. PS043 and PS130 moved from kept to rejected.</p>
@@ -86,6 +89,12 @@ table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;borde
 <h3>The Google Pay check was not blind</h3><p>AI chose 18 Google Pay reviews as useful. I read all 18 and kept them all, but I could see the AI's choices, so this is not an accuracy score. One of them, GP034, is probably not about India.</p>
 <h3>What was never tested</h3><p>AI also sorted the reviews under the nine questions. There is no accuracy score for that sorting.</p>
 <p><a href="#check" id="auditCheck">See every test and disagreement</a></p><button id="auditX">Close</button></dialog>
+<section id="ask" hidden><div class="in"><h2>Ask the reviews</h2>
+<p>Ask why shared expenses stay unsettled. The answer uses only the 356 Splitwise reviews kept as evidence, and shows which ones it used. If the reviews can't answer, it says so.</p>
+<form id="askForm"><label for="askQ">Your question</label><div class="askq"><input id="askQ" maxlength="300" autocomplete="off"><button id="askGo">Ask</button></div></form>
+<div class="sugg" id="sugg" role="group" aria-label="Example questions"><button class="q" type="button">Why do people stop adding expenses?</button><button class="q" type="button">What goes wrong when a group uses two currencies?</button><button class="q" type="button">What do people want from reminders?</button><button class="q" type="button">How long does it take people to pay back?</button></div>
+<p class="msg" id="askMsg" role="status"></p><div id="thread"></div>
+<p class="note">Answers are written by Claude, an AI made by Anthropic, and can be wrong, so open the reviews to check. The reviews are global, and most don't say where the writer lives. Counts are numbers of reviews, not shares of users. Your question is sent to Anthropic, and this site does not save it. Leave out names, phone numbers and payment details.</p></div></section>
 <section id="findings"><div class="in"><h2>What the reviews say about nine questions</h2>
 <p>Each answer shows how strong its evidence is, what it can't tell us, and the reviews behind it. Counts are numbers of reviews, not shares of users, and most reviews are not from India.</p>
 <p><strong>Not fully checked.</strong> AI sorted the reviews under these questions, and that sorting has no accuracy score. AI also chose the 18 Google Pay reviews. I read them and kept all 18, but I could see the AI's choices.</p>
@@ -217,5 +226,22 @@ draw();
  try{findings(await get('findings.json'))}catch{$('fs').textContent='The findings could not be loaded. Reload the page.'}
  try{const s=await get('saved.json');cfg=s.cfg;runs=s.runs.sort((a,b)=>b.at-a.at);full=Object.fromEntries(Object.entries(s.full).map(([k,b])=>[k,{...b,instructions:cfg}]));$('ins').textContent=cfg}catch{loadErr=loadErr||'The labels could not be loaded. Reload the page.';$('ins').textContent='The instructions could not be loaded. Reload the page.'}
  draw()})();
+// The Ask section stays hidden until it is approved. Adding ?ask=preview to the address shows it early.
+const ASK_LIVE=false,VERD={answered:'Answered from the reviews',partly:'Partly answered from the reviews',cannot:"The reviews can't answer this"};
+if(ASK_LIVE||new URLSearchParams(location.search).get('ask')==='preview')fetch('/api/ask').then(q=>q.ok?q.json():null).then(s=>{if(s?.on)for(const i of ['ask','navAsk','goAsk'])$(i).hidden=false}).catch(()=>{});
+let asking=false;
+async function askNow(q){if(asking||!q)return;asking=true;$('askGo').disabled=true;const m=$('askMsg');m.textContent='Reading the reviews…';
+ try{const x=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:q})});
+  if(x.status===429)m.textContent='You have used your questions for now. Wait 10 minutes and try again.';
+  else if(x.status===422)m.textContent='The AI did not return a usable answer. Try again, or ask it another way.';
+  else if(!x.ok)m.textContent='Questions are not available right now. The nine answers below still work.';
+  else{const a=await x.json(),d=document.createElement('article');d.className='turn';
+   d.innerHTML=`<h3>${E(q)}</h3><p><strong>${VERD[a.verdict]||''}</strong></p>${a.points.length?`<ul>${a.points.map(p=>`<li><p>${E(p.text)}</p><div class="ids">${p.ids.map(i=>`<button class="t" type="button" data-id="${E(i)}" aria-expanded="false">${E(i)}</button>`).join('')}</div></li>`).join('')}</ul>`:''}${a.gap?`<p><strong>${a.verdict==='cannot'?'Why':'Gap'}:</strong> ${E(a.gap)}</p>`:''}`;
+   $('thread').prepend(d);m.textContent='';$('askQ').value=''}
+ }catch{m.textContent='The question could not be sent. Check your connection and try again.'}asking=false;$('askGo').disabled=false}
+$('askForm').onsubmit=e=>{e.preventDefault();askNow($('askQ').value.trim())};
+$('sugg').onclick=e=>{const b=e.target.closest('button');if(b&&!asking){$('askQ').value=b.textContent;askNow(b.textContent)}};
+$('thread').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const li=b.closest('li'),open=b.getAttribute('aria-expanded')==='true';li.querySelectorAll('.src').forEach(x=>x.remove());li.querySelectorAll('[data-id]').forEach(x=>x.setAttribute('aria-expanded','false'));if(open)return;
+ const v=R.find(x=>x.id===b.dataset.id),s=document.createElement('div');s.className='src';s.textContent=v?`${v.text} (${v.id}, ${v.stars} star${v.stars>1?'s':''})`:'This review could not be loaded.';b.setAttribute('aria-expanded','true');li.append(s)};
 }
 </script></body></html>
