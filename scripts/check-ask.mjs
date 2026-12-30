@@ -1,4 +1,4 @@
-// Runs at build time. Asks the ten fixed check questions once and saves the answers for hand marking.
+// Runs at build time. Asks the eleven fixed check questions once and saves the answers for hand marking.
 // A saved result is never overwritten.
 import fs from 'node:fs';
 import { ask, MODEL, EFFORT } from '../lib/ask.js';
