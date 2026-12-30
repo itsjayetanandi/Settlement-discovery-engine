@@ -1,5 +1,5 @@
 import { ask } from '../lib/ask-gemini.js';
-import { FIELDS } from '../lib/answer.js';
+import { FILTERS } from '../lib/answer.js';
 
 const MAX_CHARS = 300;
 const TRIES = 8;
@@ -40,7 +40,7 @@ export async function POST(request) {
   }
   if (typeof question !== 'string' || !question.trim() || question.length > MAX_CHARS) return reply(400, { error: 'question' });
   // Only short text is passed on. Anything else in the request is ignored.
-  filters = Object.fromEntries(Object.keys(FIELDS).filter((k) => typeof filters?.[k] === 'string' && filters[k].length <= 40).map((k) => [k, filters[k]]));
+  filters = Object.fromEntries(FILTERS.filter((k) => typeof filters?.[k] === 'string' && filters[k].length <= 40).map((k) => [k, filters[k]]));
   history = (Array.isArray(history) ? history : []).slice(-2).map((h) => String(h?.q ?? '').slice(0, MAX_CHARS)).filter(Boolean);
   if (!process.env.GEMINI_API_KEY || blocked(request)) return reply(503, { error: 'unavailable' });
 
