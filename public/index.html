@@ -48,6 +48,12 @@ label{font-weight:600;display:block;margin-bottom:6px;font-size:15px}
 .str{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}.str i{display:flex;gap:3px}.str i u{width:16px;height:8px;background:var(--fill)}.str i u.on{background:var(--ink)}
 .stage{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 150px;gap:4px 20px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.stage .strip{height:18px;background:none}.stage .w{background:var(--soft)}.stage>span:nth-child(3){font-size:14px}.stage p{grid-column:2/-1;margin:4px 0 0;font-size:15px;max-width:none}
 .key{display:inline-block;width:12px;height:12px;margin-right:6px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px clamp(16px,3vw,40px);margin:22px 0 30px}.flow div{border-top:3px solid var(--ink);padding-top:12px}.flow div:last-child{border-color:var(--red)}.flow b{display:block;font:700 clamp(30px,3.4vw,46px)/1 "Schibsted Grotesk",Arial,sans-serif}.flow span{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:var(--soft)}
+.lead{font:600 clamp(19px,1.9vw,24px)/1.35 "Schibsted Grotesk",Arial,sans-serif;max-width:46em;margin-bottom:22px}
+.cause{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) minmax(0,.75fr) minmax(0,.75fr);gap:6px 24px;align-items:center;flex:1}.chead{font-size:14px;color:var(--soft);padding:0 0 8px 26px}
+.crow{border-top:1px solid var(--line)}.crow>summary{display:flex;gap:12px;align-items:center;padding:16px 0;font-weight:400}.crow>summary::-webkit-details-marker{display:none}.crow>summary::before{content:"+";flex:none;width:14px;font-weight:600;font-size:20px;line-height:1}.crow[open]>summary::before{content:"\2212"}.crow>summary:hover strong{text-decoration:underline;text-underline-offset:3px}
+.cin h3{margin:18px 0 4px}.cin h3:first-child{margin-top:0}.cbar{display:flex;align-items:center;gap:10px}.cbar i{height:18px;background:var(--red)}.cbar b{font-variant-numeric:tabular-nums}.cin{padding:0 0 22px 26px}#causeNote{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.chead{display:none}.cause{grid-template-columns:minmax(0,1fr)}.cause span[data-h]{font-size:14px;color:var(--soft)}.cause span[data-h]::before{content:attr(data-h)}.cin{padding-left:0}}
 mark{background:var(--tint);color:inherit;padding:0 2px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px clamp(28px,5vw,64px);margin-top:22px}
 .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:18px 0;font-size:15px}.scores b{display:block;font:700 30px/1.15 "Schibsted Grotesk",Arial,sans-serif}
@@ -61,7 +67,7 @@ dialog{border:0;border-left:1px solid var(--line);background:var(--bg);color:var
 table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}td{display:block;border:0;padding:3px 0}td[data-l]::before{content:attr(data-l) ": ";font-weight:600}td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .askq{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}.askq input{flex:1 1 320px;width:auto}.sugg{display:flex;flex-wrap:wrap;gap:8px}.sugg button{font-weight:400;font-size:14px;text-align:left}
-.turn{border-top:1px solid var(--line);padding:22px 0;margin-top:22px}.turn h3{font-size:19px}.turn ul{list-style:none;margin:14px 0;padding:0;max-width:78ch}.turn li{padding:10px 0;border-top:1px solid var(--line)}.turn li p{margin:0 0 4px;max-width:none}.cite{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 12px;font-size:15px;color:var(--soft);padding:2px 0}.cite button{padding:0;min-height:26px;text-align:left;color:var(--ink)}.src{grid-column:1/-1;color:var(--ink);border-left:3px solid var(--ink);padding:4px 0 4px 14px;margin:8px 0 12px}.src p{margin:0 0 6px!important}
+.turn{border-top:1px solid var(--line);padding:22px 0;margin-top:22px}.turn h3{font-size:19px}.turn ul{margin:10px 0 14px;padding-left:20px;max-width:68ch}.turn li{margin-bottom:12px}.turn .sum{font-size:18px;line-height:1.5}.turn h4{font:600 16px/1.3 "Schibsted Grotesk",Arial,sans-serif;margin:18px 0 8px}
 [hidden]{display:none!important}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('td:not([data-l])')){const h=c.closest('table').tHead;if(h)c.dataset.l=h.rows[0].cells[c.cellIndex]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <div class="top"><nav aria-label="Page sections"><b>Discovery engine</b><a href="#ask" id="navAsk" hidden>Ask</a><a href="#findings">Nine answers</a><a href="#journey">Journey</a><a href="#bias">Bias and limits</a><a href="#try">Examples</a><a href="#explore">Reviews</a><a href="#check">Accuracy</a><a href="#run">Instructions</a></nav></div>
@@ -90,7 +96,7 @@ table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;borde
 <h3>What was never tested</h3><p>AI also sorted the reviews under the nine questions. There is no accuracy score for that sorting.</p>
 <p><a href="#check" id="auditCheck">See every test and disagreement</a></p><button id="auditX">Close</button></dialog>
 <section id="ask" hidden><div class="in"><h2>Ask the reviews</h2>
-<p>Ask why shared expenses stay unsettled. The answer uses only the 356 Splitwise reviews kept as evidence, and shows the exact words it used. Choose a review ID to read the full review. If the reviews can't answer, it says so.</p>
+<p>Ask why shared expenses stay unsettled. The answer uses only the 356 Splitwise reviews kept as evidence, and the reviews behind it appear underneath, with the words it relied on highlighted. If the reviews can't answer, it says so.</p>
 <form id="askForm"><label for="askQ">Your question</label><div class="askq"><input id="askQ" maxlength="300" autocomplete="off"><button id="askGo">Ask</button></div></form>
 <div class="sugg" id="sugg" role="group" aria-label="Example questions"><button class="q" type="button">Why do people stop adding expenses?</button><button class="q" type="button">What goes wrong when a group uses two currencies?</button><button class="q" type="button">What do people want from reminders?</button><button class="q" type="button">How long does it take people to pay back?</button></div>
 <p class="msg" id="askMsg" role="status"></p><div id="thread"></div>
@@ -103,10 +109,23 @@ table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;borde
 <p><strong>These are not drop-off rates.</strong> Reviews can't show how many expenses reach each stage. They show where people wrote about a problem, or about something that works. This part uses the Splitwise reviews only.</p>
 <p class="note"><i class="key a"></i>Blocked &nbsp; <i class="key" style="background:var(--soft)"></i>Works</p>
 <div id="chart"></div><p id="chartnote" class="note"></p></div></section>
-<section id="opps" hidden><div class="in"><h2>Which problems could move the 7-day metric?</h2>
-<p>The most common complaint is not always the best opportunity. For each stage, this compares how many kept Splitwise reviews report a problem, whether the product can change it within the brief's rules, and how it connects to settling within 7 days.</p>
-<table id="oppT"><thead><tr><th>Stage</th><th>Blocked reviews</th><th>Can the product change it?</th><th>Link to settling in 7 days</th><th>Decision</th></tr></thead><tbody></tbody></table>
-<p><strong>What this suggests:</strong> once stages 1 and 5 are set aside, recording a payment has the most reported problems. The remaining counts are small, so they can't rank the stages by size. My calls and survey have to decide.</p></div></section>
+<section id="opps" hidden><div class="in"><h2>What gets in the way of settling?</h2>
+<div class="flow"><div><b>900</b><span>Splitwise reviews collected</span></div><div><b>356</b><span>kept, because they are about sharing or settling expenses</span></div><div><b>47</b><span>problems read closely, after setting aside adding expenses and paying</span></div><div><b>5</b><span>causes found</span></div></div>
+<p class="lead" id="causeSum"></p>
+<div id="causes"></div>
+<p class="note" id="causeNote"></p>
+<details><summary>Where the AI and I disagreed</summary><div id="differ"></div></details>
+<details><summary>Why adding expenses and paying were set aside</summary><table id="oppT"><thead><tr><th>Stage</th><th>Blocked reviews</th><th>Can the product change it?</th><th>Link to settling in 7 days</th><th>Decision</th></tr></thead><tbody></tbody></table></details>
+<details><summary>Follow one review through every step</summary><table><thead><tr><th>Step</th><th>What the engine does</th><th>What happened to PS592</th><th>How it was checked</th></tr></thead><tbody>
+<tr><td><strong>1. Gather</strong></td><td>Collects public Play Store reviews: date, stars and text, with no names. 180 Splitwise reviews for each star rating.</td><td>Collected as a 3-star review.</td><td>Sampling every rating equally stops one rating from taking over.</td></tr>
+<tr><td><strong>2. Keep or reject</strong></td><td>AI keeps a review only if it says something about sharing or settling expenses. 356 of 900 were kept.</td><td>Kept.</td><td rowspan="2">Compared with 40 reviews I labelled by hand: 18 of 20 random and 16 of 20 harder ones matched. Two blind checks matched 2 of 10, then 9 of 10.</td></tr>
+<tr><td><strong>3. Label</strong></td><td>AI gives each kept review a stage, a result and the exact words that support it.</td><td>Stage 3 Trusted, Blocked: "there is no way to reconstruction of how this number was created".</td></tr>
+<tr><td><strong>4. Find causes</strong></td><td>AI reads the blocked reviews in full and groups them by what went wrong, across stages.</td><td>"People can't see how the amount was worked out".</td><td>I sorted the same 47 reviews myself. The AI chose the same cause for 36.</td></tr>
+<tr><td><strong>5. Compare</strong></td><td>Each cause is compared on number of reviews, link to the 7-day metric, and whether the product can change it within the rules.</td><td>Possible link to the metric, and the product can change it.</td><td>Every cause lists its reviews, and any review that says the opposite.</td></tr>
+<tr><td><strong>6. Test with people</strong></td><td>Each cause becomes a question for calls and the survey.</td><td>"Did you check or question the amount before you paid?"</td><td>Research can support a cause or reject it.</td></tr>
+</tbody></table></details>
+<details><summary>What these causes can't tell you</summary><p>No review measures how long an expense stayed open because of one of these causes. Reviews also say almost nothing about feelings, such as finding it rude to ask for money, because people review the app, not their friends. Only calls and a survey can test both.</p></details>
+</div></section>
 <section id="bias"><div class="in"><h2>How I allow for bias</h2><div class="cols">
 <div><h3>Loud complainers</h3>
 <p>Complainers are over-represented, so my engine probably makes Stage 1 problems (adding an expense) look bigger than they are. To allow for this, I sampled every star rating equally and will compare the result with my calls and survey. This reduces the bias but doesn't remove it. I will not claim that adding an expense is the main reason expenses stay unsettled, or that 90% of expenses get stuck.</p></div>
@@ -223,8 +242,13 @@ const OPP=[['Partly. Limits are a pricing choice.','Weak. Most of these reviews 
 ['Yes, by showing how a balance was worked out.','Unknown. Reviews show that people doubt balances, not that doubt makes them pay later.','Explore'],
 ['Only indirectly. This is mostly up to the group.','Likely strong, but reviews say almost nothing about it. Few reviews does not mean no problem.','Ask in calls'],
 ['No. The brief rules out changing payments or UPI.','Direct, but outside what I can change.','Set aside'],
-['Yes. Recording happens inside the app.','Direct. A share that is paid but not recorded keeps the expense open.','Explore first'],
+['Yes. Recording happens inside the app.','Direct. A share that is paid but not recorded keeps the expense open.','Explore'],
 ['Yes, by changing how balances are shown and closed.','Direct, but only a few reviews describe it.','Explore']];
+function causes(d){const L=labels(),T=Object.fromEntries(R.map(r=>[r.id,r])),N=Object.fromEntries(d.causes.map(c=>[c.k,c])),x=['wrong','check','match'].reduce((a,k)=>a+N[k].ids.length,0),max=Math.max(...d.causes.map(c=>c.ids.length)),rev=i=>`<div class="item"><p>${light(T[i].text,L[i].quote)}</p><span class="note">${E(i)}, ${E(T[i].stars)} star${T[i].stars>1?'s':''}</span></div>`,nm=k=>N[k]?N[k].name:'None of these';
+ $('causeSum').textContent=`Almost half of these problems are about the amount itself: ${x} of 47 reviews. People don't trust it, can't check it, or can't tell what they have already paid for.`;
+ $('causes').innerHTML='<div class="cause chead" aria-hidden="true"><span>Cause</span><span>Reviews</span><span>Link to settling in 7 days</span><span>Can the product change it?</span></div>'+d.causes.map(c=>`<details class="crow"${c===d.causes[0]?' open':''}><summary><span class="cause"><strong>${E(c.name)}</strong><span class="cbar"><i style="width:${c.ids.length/max*80}%"></i><b>${c.ids.length}</b></span><span data-h="Link to settling in 7 days: ">${E(c.link)}</span><span data-h="Can the product change it? ">${E(c.can)}</span></span></summary><div class="cin"><h3>What the reviews say</h3><p>${E(c.say)}</p><h3>What people want instead</h3><p>${E(c.want)}</p><h3>The reviews behind this</h3>${c.ids.slice(0,3).map(rev).join('')}${c.ids.length>3?`<details class="more"><summary>Show the other ${c.ids.length-3} reviews</summary>${c.ids.slice(3).map(rev).join('')}</details>`:''}<details><summary>Link to the 7-day metric, limits and what to ask</summary><p><strong>Link to settling in 7 days:</strong> ${E(c.link.toLowerCase())}. ${E(c.why)}</p>${c.limit?`<p><strong>Limit:</strong> ${E(c.limit)}</p>`:''}${c.mine?`<p><strong>My research so far:</strong> ${E(c.mine)}</p>`:''}<p><strong>Against this:</strong> ${c.c?`"${E(c.c[1])}" <span class="note">${E(c.c[0])}</span>`:'no kept review says the opposite.'}</p><p><strong>To ask in calls:</strong> ${E(c.next)}</p></details></div></details>`).join('');
+ $('causeNote').textContent=`Choose a cause to open it. AI suggested the five causes and wrote the summaries. I sorted all 47 reviews myself, and these counts are mine. The AI had chosen the same cause for ${47-d.differ.length} of 47. ${d.none.length} reviews fitted no cause.`;
+ $('differ').innerHTML=`<p>I had already discussed three of the 47 reviews (PS416, PS504 and PS592) with my AI mentor before sorting, so this was not a fully blind check.</p><table><thead><tr><th>Review</th><th>My choice</th><th>AI's choice</th></tr></thead><tbody>${d.differ.map(([i,a,b])=>`<tr><td>${E(i)}</td><td>${E(nm(a))}</td><td>${E(nm(b))}</td></tr>`).join('')}</tbody></table>`}
 function opps(){const k=Object.values(labels()).filter(x=>x.keep==='yes'&&x.status==='Blocked');$('oppT').tBodies[0].innerHTML=OPP.map((o,i)=>`<tr><td><strong>${i+1}. ${E(ST[i])}</strong></td><td>${k.filter(x=>x.stage===i+1).length}</td>${o.slice(0,2).map(x=>`<td>${E(x)}</td>`).join('')}<td><strong>${o[2]}</strong></td></tr>`).join('')}
 const draw=()=>{chart();opps();examples();compare();list();golden()};
 ['fKeep','fStage','fStatus','fGroup','fStars'].forEach(i=>$(i).onchange=()=>{shown=20;list()});$('fText').oninput=()=>{shown=20;list()};
@@ -237,24 +261,24 @@ draw();
  try{[R,ALL]=await Promise.all([get('reviews.json'),get('golden.json')])}catch{loadErr='The reviews could not be loaded. Reload the page.'}
  try{findings(await get('findings.json'))}catch{$('fs').textContent='The findings could not be loaded. Reload the page.'}
  try{const s=await get('saved.json');cfg=s.cfg;runs=s.runs.sort((a,b)=>b.at-a.at);full=Object.fromEntries(Object.entries(s.full).map(([k,b])=>[k,{...b,instructions:cfg}]));$('ins').textContent=cfg}catch{loadErr=loadErr||'The labels could not be loaded. Reload the page.';$('ins').textContent='The instructions could not be loaded. Reload the page.'}
- draw()})();
+ draw();if(SHOW)try{causes(await get('causes.json'))}catch{$('causes').textContent='The causes could not be loaded. Reload the page.'}})();
 // The Ask and opportunity sections stay hidden until they are approved. Adding ?ask=preview to the address shows them early.
 const LIVE=false,SHOW=LIVE||new URLSearchParams(location.search).get('ask')==='preview',VERD={answered:'Answered from the reviews',partly:'Partly answered from the reviews',cannot:"The reviews can't answer this"};
 $('opps').hidden=!SHOW;
 if(SHOW)fetch('/api/ask').then(q=>q.ok?q.json():null).then(s=>{if(s?.on)for(const i of ['ask','navAsk','goAsk'])$(i).hidden=false}).catch(()=>{});
 let asking=false;
+const source=c=>{const v=R.find(x=>x.id===c.id);return v?`<div class="item"><p>${light(v.text,c.quote)}</p><span class="note">${E(c.id)}, ${E(v.stars)} star${v.stars>1?'s':''}</span></div>`:`<div class="item"><p>"${E(c.quote)}"</p><span class="note">${E(c.id)}</span></div>`};
 async function askNow(q){if(asking||!q)return;asking=true;$('askGo').disabled=true;const m=$('askMsg');m.textContent='Reading the reviews…';
  try{const x=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:q})});
   if(x.status===429)m.textContent='You have used your questions for now. Wait 10 minutes and try again.';
   else if(x.status===422)m.textContent='The AI did not return a usable answer. Try again, or ask it another way.';
   else if(!x.ok)m.textContent='Questions are not available right now. The nine answers below still work.';
-  else{const a=await x.json(),d=document.createElement('article');d.className='turn';
-   d.innerHTML=`<h3>${E(q)}</h3><p><strong>${VERD[a.verdict]||''}</strong></p>${a.points.length?`<ul>${a.points.map(p=>`<li><p>${E(p.text)}</p>${p.sources.map(c=>`<div class="cite"><button class="t" type="button" data-id="${E(c.id)}" data-q="${E(c.quote)}" aria-expanded="false">${E(c.id)}</button><span>"${E(c.quote)}"</span></div>`).join('')}</li>`).join('')}</ul>`:''}${a.gap?`<p><strong>${a.verdict==='cannot'?'Why':'Gap'}:</strong> ${E(a.gap)}</p>`:''}`;
+  else{const a=await x.json(),d=document.createElement('article');d.className='turn';const seen=new Set(),src=a.points.flatMap(p=>p.sources).filter(c=>!seen.has(c.id)&&seen.add(c.id)).map(source);
+   d.innerHTML=`<h3>${E(q)}</h3><p class="note">${VERD[a.verdict]||''}</p>${a.summary?`<p class="sum">${E(a.summary)}</p>`:''}${a.points.length?`<ul>${a.points.map(p=>`<li><strong>${E(p.title)}:</strong> ${E(p.text)}</li>`).join('')}</ul>`:''}${a.gap?`<p><strong>${a.verdict==='cannot'?'Why':"What the reviews can't tell"}:</strong> ${E(a.gap)}</p>`:''}${src.length?`<h4>The reviews behind this</h4>${src.slice(0,3).join('')}${src.length>3?`<details><summary>Show the other ${src.length-3} review${src.length>4?'s':''}</summary>${src.slice(3).join('')}</details>`:''}`:''}`;
    $('thread').prepend(d);m.textContent='';$('askQ').value=''}
  }catch{m.textContent='The question could not be sent. Check your connection and try again.'}asking=false;$('askGo').disabled=false}
 $('askForm').onsubmit=e=>{e.preventDefault();askNow($('askQ').value.trim())};
 $('sugg').onclick=e=>{const b=e.target.closest('button');if(b&&!asking){$('askQ').value=b.textContent;askNow(b.textContent)}};
-$('thread').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const box=b.closest('.cite'),was=box.querySelector('.src');b.setAttribute('aria-expanded',!was);if(was)return was.remove();
- const v=R.find(x=>x.id===b.dataset.id),l=labels()[b.dataset.id],s=document.createElement('div');s.className='src';s.innerHTML=v?`<p>${light(v.text,b.dataset.q)}</p><span class="note">${l?`<strong>Stage ${l.stage} ${E(ST[l.stage-1])}, ${E(l.status)}.</strong> `:''}${v.stars} star${v.stars>1?'s':''}, ${E(v.date)}</span>`:'This review could not be loaded.';box.append(s)};
+
 }
 </script></body></html>

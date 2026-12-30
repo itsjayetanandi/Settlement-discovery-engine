@@ -1,0 +1,189 @@
+{
+ "causes": [
+  {
+   "k": "wrong",
+   "name": "The amount looks wrong, or people have to do the maths themselves",
+   "link": "Possible",
+   "can": "Partly",
+   "why": "People need a figure they accept before they can settle. Some of these are faults in the app, not design problems.",
+   "c": [
+    "PS185",
+    "all are dues were kept perfectly calculated and settled"
+   ],
+   "next": "Did you know the exact amount to pay as soon as the expense was added?",
+   "ids": [
+    "PS036",
+    "PS268",
+    "PS452",
+    "PS556",
+    "PS590",
+    "PS717",
+    "PS001",
+    "PS340",
+    "PS488",
+    "PS760",
+    "PS618",
+    "PS101",
+    "PS355",
+    "PS387",
+    "PS475"
+   ],
+   "say": "Balances show the wrong amount or the wrong person. For some, totals stop adding up after a currency change or a deleted payment. Others end up working out the final figure by hand.",
+   "want": "One clear final figure that takes off what the other person owes them, the right amount for each member, and a clear account of how group debts were simplified."
+  },
+  {
+   "k": "record",
+   "name": "Recording a payment is awkward, or goes wrong",
+   "link": "Direct",
+   "can": "Yes",
+   "why": "A share that is paid but not recorded keeps the expense open. Recording happens inside the app.",
+   "c": [
+    "PS203",
+    "makes the payment records easier"
+   ],
+   "next": "Who recorded the last payment, and how long after it was made?",
+   "ids": [
+    "PS074",
+    "PS109",
+    "PS184",
+    "PS516",
+    "PS645",
+    "PS563",
+    "PS691",
+    "PS151",
+    "PS210",
+    "PS194",
+    "PS048",
+    "PS511",
+    "PS525",
+    "PS551"
+   ],
+   "say": "The option to record a payment is hard to find, or doesn't do what people need. One person found that two people can settle the same item, which creates double entries. Another made a payment that was never recorded.",
+   "want": "Requests include letting the receiver confirm a payment, undoing one made by mistake, part payments, choosing who is paying whom, and matching payments made in other apps.",
+   "limit": "Matching payments from other apps may need changes to how payments work, which the brief rules out."
+  },
+  {
+   "k": "match",
+   "name": "People can't tell which expenses a payment covered",
+   "link": "Direct",
+   "can": "Yes",
+   "why": "The metric counts expenses, but the app settles balances. So a paid expense can still look open.",
+   "c": null,
+   "next": "After your last payment, could you tell which expenses were settled?",
+   "ids": [
+    "PS416",
+    "PS504",
+    "PS467",
+    "PS681",
+    "PS627"
+   ],
+   "say": "People can only pay down a whole balance or type in an amount. One lost track of how much they had paid for each expense. Another couldn't see who paid what once the balance was zero.",
+   "want": "To choose which expenses they are settling, and to see which ones have been paid off."
+  },
+  {
+   "k": "check",
+   "name": "People can't see how the amount was worked out",
+   "link": "Possible",
+   "can": "Yes",
+   "why": "Someone who doubts an amount may wait before paying, but no review says so.",
+   "c": [
+    "PS769",
+    "The simplify feature is really awesome"
+   ],
+   "next": "Did you check or question the amount before you paid?",
+   "ids": [
+    "PS592",
+    "PS564",
+    "PS086"
+   ],
+   "say": "One person got a single number after debts were simplified, with no way to see how it was worked out. Another says reports don't show enough detail for each member, and a third found the labels unclear on a phone.",
+   "want": "To see what was added and taken off for each member, split by currency, and a clearer screen on a phone."
+  },
+  {
+   "k": "notice",
+   "name": "People don't notice what they owe",
+   "link": "Possible",
+   "can": "Partly",
+   "why": "Someone who doesn't know they owe can't pay in time.",
+   "c": [
+    "PS845",
+    "It notifies the users when new transactions are added"
+   ],
+   "next": "How did you first find out that you owed this money?",
+   "ids": [
+    "PS155",
+    "PS566",
+    "PS576"
+   ],
+   "say": "One person got so many alerts that they turned them all off, so friends now have to text them. Another has to remind people personally. A third says people without the app can't be notified.",
+   "want": "Automatic alerts about unpaid balances, and a way to notify people who don't have the app.",
+   "limit": "The brief rules out automated reminders, so the first request can't be built."
+  }
+ ],
+ "none": [
+  "PS123",
+  "PS324",
+  "PS326",
+  "PS494",
+  "PS531",
+  "PS587",
+  "PS884"
+ ],
+ "differ": [
+  [
+   "PS511",
+   "record",
+   "none"
+  ],
+  [
+   "PS387",
+   "wrong",
+   "check"
+  ],
+  [
+   "PS086",
+   "check",
+   "notice"
+  ],
+  [
+   "PS467",
+   "match",
+   "check"
+  ],
+  [
+   "PS355",
+   "wrong",
+   "check"
+  ],
+  [
+   "PS551",
+   "record",
+   "wrong"
+  ],
+  [
+   "PS587",
+   "none",
+   "notice"
+  ],
+  [
+   "PS884",
+   "none",
+   "notice"
+  ],
+  [
+   "PS525",
+   "record",
+   "check"
+  ],
+  [
+   "PS618",
+   "wrong",
+   "check"
+  ],
+  [
+   "PS048",
+   "record",
+   "none"
+  ]
+ ]
+}
