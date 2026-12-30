@@ -2,142 +2,176 @@
  "causes": [
   {
    "k": "wrong",
-   "name": "The amount looks wrong, or people finish the maths themselves",
-   "means": "Balances that don't add up, no net figure, or two currencies that can't be combined.",
+   "name": "The amount looks wrong, or people have to do the maths themselves",
+   "link": "Possible",
+   "can": "Partly",
+   "why": "People need a figure they accept before they can settle. Some of these are faults in the app, not design problems.",
+   "c": [
+    "PS185",
+    "all are dues were kept perfectly calculated and settled"
+   ],
+   "next": "Did you know the exact amount to pay as soon as the expense was added?",
    "ids": [
     "PS001",
     "PS036",
     "PS101",
     "PS268",
     "PS340",
+    "PS355",
+    "PS387",
     "PS452",
     "PS475",
     "PS488",
-    "PS551",
     "PS556",
     "PS590",
+    "PS618",
     "PS717",
     "PS760"
-   ],
-   "q": [
-    "PS760",
-    "I have to do it myself on a separate calculator app and then settle up the expenses"
-   ],
-   "c": [
-    "PS185",
-    "all are dues were kept perfectly calculated and settled"
-   ],
-   "link": "Possible. People need a figure they accept before they can settle. Some of these are faults, not design problems.",
-   "change": "Partly. The final figure can be clearer. Faults need fixing by the app's engineers.",
-   "next": "Did you know the exact amount to pay as soon as the expense was added?"
+   ]
   },
   {
    "k": "record",
-   "name": "Recording a payment is awkward, or goes wrong unnoticed",
-   "means": "The option is hard to find or limited, or one person's entry isn't confirmed or can't be undone.",
+   "name": "Recording a payment is awkward, or goes wrong",
+   "link": "Direct",
+   "can": "Yes",
+   "why": "A share that is paid but not recorded keeps the expense open. Recording happens inside the app.",
+   "c": [
+    "PS203",
+    "makes the payment records easier"
+   ],
+   "next": "Who recorded the last payment, and how long after it was made?",
    "ids": [
+    "PS048",
     "PS074",
     "PS109",
     "PS151",
     "PS184",
     "PS194",
     "PS210",
+    "PS511",
     "PS516",
+    "PS525",
+    "PS551",
     "PS563",
     "PS645",
     "PS691"
-   ],
-   "q": [
-    "PS516",
-    "the other person can still click on Settle Up for the same item, causing DOUBLE ENTRIES"
-   ],
-   "c": [
-    "PS203",
-    "makes the payment records easier"
-   ],
-   "link": "Direct. A share that is paid but not recorded keeps the expense open.",
-   "change": "Yes. Recording happens inside the app.",
-   "next": "Who recorded the last payment, and how long after it was made?"
+   ]
+  },
+  {
+   "k": "match",
+   "name": "People can't tell which expenses a payment covered",
+   "link": "Direct",
+   "can": "Yes",
+   "why": "The metric counts expenses, but the app settles balances. So a paid expense can still look open.",
+   "c": null,
+   "next": "After your last payment, could you tell which expenses were settled?",
+   "ids": [
+    "PS416",
+    "PS467",
+    "PS504",
+    "PS627",
+    "PS681"
+   ]
   },
   {
    "k": "check",
-   "name": "People can't check how the amount was reached",
-   "means": "They see a final number, but not the steps, the netting or who paid what.",
-   "ids": [
-    "PS355",
-    "PS387",
-    "PS467",
-    "PS525",
-    "PS564",
-    "PS592",
-    "PS618"
-   ],
-   "q": [
-    "PS592",
-    "there is no way to reconstruction of how this number was created"
-   ],
+   "name": "People can't see how the amount was worked out",
+   "link": "Possible",
+   "can": "Yes",
+   "why": "Someone who doubts an amount may wait before paying, but no review says so.",
    "c": [
     "PS769",
     "The simplify feature is really awesome"
    ],
-   "link": "Possible. Someone who doubts an amount may wait before paying, but no review says so.",
-   "change": "Yes. Show the steps behind a balance.",
-   "next": "Did you check or question the amount before you paid? How long did that take?"
+   "next": "Did you check or question the amount before you paid?",
+   "ids": [
+    "PS086",
+    "PS564",
+    "PS592"
+   ]
   },
   {
    "k": "notice",
-   "name": "What is owed doesn't get noticed",
-   "means": "Alerts are missed or turned off, people without the app aren't told, or the screen is hard to read.",
-   "ids": [
-    "PS086",
-    "PS155",
-    "PS566",
-    "PS576",
-    "PS587",
-    "PS884"
-   ],
-   "q": [
-    "PS155",
-    "I guess my friends have to text me to remind me to look into splitwise now"
-   ],
+   "name": "People don't notice what they owe",
+   "link": "Possible",
+   "can": "Partly",
+   "why": "Someone who doesn't know they owe can't pay in time. Automated reminders are ruled out by the brief.",
    "c": [
     "PS845",
     "It notifies the users when new transactions are added"
    ],
-   "link": "Likely. Someone who doesn't know they owe can't pay in time.",
-   "change": "Partly. The view can be clearer, but automated reminders are ruled out.",
-   "next": "How did you first find out that you owed this money?"
-  },
-  {
-   "k": "match",
-   "name": "A payment isn't matched to the expenses it covers",
-   "means": "People can only pay down a balance, so they can't see which expenses are now settled.",
+   "next": "How did you first find out that you owed this money?",
    "ids": [
-    "PS416",
-    "PS504",
-    "PS627",
-    "PS681"
-   ],
-   "q": [
-    "PS416",
-    "It's too confusing to track how much I've paid for each expense"
-   ],
-   "c": null,
-   "link": "Direct for the measure. The metric counts expenses, but the app settles balances, so a paid expense can still look open.",
-   "change": "Yes. Show which expenses a payment covers.",
-   "next": "After your last payment, could you tell which expenses were settled?"
+    "PS155",
+    "PS566",
+    "PS576"
+   ]
   }
  ],
- "none": {
-  "ids": [
-   "PS048",
-   "PS123",
-   "PS324",
-   "PS326",
-   "PS494",
+ "none": [
+  "PS123",
+  "PS324",
+  "PS326",
+  "PS494",
+  "PS531",
+  "PS587",
+  "PS884"
+ ],
+ "differ": [
+  [
    "PS511",
-   "PS531"
+   "record",
+   "none"
   ],
-  "why": "Four are about moving money (PS324, PS326, PS494, PS511). The others ask to write off a debt (PS048), copy payment details (PS123) and close a settled group (PS531)."
- }
+  [
+   "PS387",
+   "wrong",
+   "check"
+  ],
+  [
+   "PS086",
+   "check",
+   "notice"
+  ],
+  [
+   "PS467",
+   "match",
+   "check"
+  ],
+  [
+   "PS355",
+   "wrong",
+   "check"
+  ],
+  [
+   "PS551",
+   "record",
+   "wrong"
+  ],
+  [
+   "PS587",
+   "none",
+   "notice"
+  ],
+  [
+   "PS884",
+   "none",
+   "notice"
+  ],
+  [
+   "PS525",
+   "record",
+   "check"
+  ],
+  [
+   "PS618",
+   "wrong",
+   "check"
+  ],
+  [
+   "PS048",
+   "record",
+   "none"
+  ]
+ ]
 }

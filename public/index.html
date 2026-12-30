@@ -48,6 +48,12 @@ label{font-weight:600;display:block;margin-bottom:6px;font-size:15px}
 .str{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}.str i{display:flex;gap:3px}.str i u{width:16px;height:8px;background:var(--fill)}.str i u.on{background:var(--ink)}
 .stage{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 150px;gap:4px 20px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.stage .strip{height:18px;background:none}.stage .w{background:var(--soft)}.stage>span:nth-child(3){font-size:14px}.stage p{grid-column:2/-1;margin:4px 0 0;font-size:15px;max-width:none}
 .key{display:inline-block;width:12px;height:12px;margin-right:6px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px clamp(16px,3vw,40px);margin:22px 0 30px}.flow div{border-top:3px solid var(--ink);padding-top:12px}.flow div:last-child{border-color:var(--red)}.flow b{display:block;font:700 clamp(30px,3.4vw,46px)/1 "Schibsted Grotesk",Arial,sans-serif}.flow span{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:var(--soft)}
+.lead{font:600 clamp(19px,1.9vw,24px)/1.35 "Schibsted Grotesk",Arial,sans-serif;max-width:46em;margin-bottom:22px}
+.cause{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) minmax(0,.75fr) minmax(0,.75fr);gap:6px 24px;align-items:center;flex:1}.chead{font-size:14px;color:var(--soft);padding:0 0 8px 26px}
+.crow{border-top:1px solid var(--line)}.crow summary{display:flex;gap:12px;align-items:center;padding:16px 0;font-weight:400}.crow summary::-webkit-details-marker{display:none}.crow summary::before{content:"+";flex:none;width:14px;font-weight:600;font-size:20px;line-height:1}.crow[open] summary::before{content:"\2212"}.crow summary:hover strong{text-decoration:underline;text-underline-offset:3px}
+.cbar{display:flex;align-items:center;gap:10px}.cbar i{height:18px;background:var(--red)}.cbar b{font-variant-numeric:tabular-nums}.cin{padding:0 0 22px 26px}#causeNote{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.chead{display:none}.cause{grid-template-columns:minmax(0,1fr)}.cause span[data-h]{font-size:14px;color:var(--soft)}.cause span[data-h]::before{content:attr(data-h)}.cin{padding-left:0}}
 mark{background:var(--tint);color:inherit;padding:0 2px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px clamp(28px,5vw,64px);margin-top:22px}
 .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:18px 0;font-size:15px}.scores b{display:block;font:700 30px/1.15 "Schibsted Grotesk",Arial,sans-serif}
@@ -103,29 +109,23 @@ table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;borde
 <p><strong>These are not drop-off rates.</strong> Reviews can't show how many expenses reach each stage. They show where people wrote about a problem, or about something that works. This part uses the Splitwise reviews only.</p>
 <p class="note"><i class="key a"></i>Blocked &nbsp; <i class="key" style="background:var(--soft)"></i>Works</p>
 <div id="chart"></div><p id="chartnote" class="note"></p></div></section>
-<section id="opps" hidden><div class="in"><h2>Which problems could move the 7-day metric?</h2>
-<p>The most common complaint is not always the best opportunity. For each stage, this compares how many kept Splitwise reviews report a problem, whether the product can change it within the brief's rules, and how it connects to settling within 7 days.</p>
-<table id="oppT"><thead><tr><th>Stage</th><th>Blocked reviews</th><th>Can the product change it?</th><th>Link to settling in 7 days</th><th>Decision</th></tr></thead><tbody></tbody></table>
-<p><strong>What this suggests:</strong> once stages 1 and 5 are set aside, recording a payment has the most reported problems. The remaining counts are small, so they can't rank the stages by size. My calls and survey have to decide.</p>
-<h2 id="why" style="margin-top:56px">Why do expenses get stuck there?</h2>
-<p>The table above shows where people get stuck. To find out why, Claude read the full text of the 47 reviews blocked at stages 2, 3, 4, 6 and 7, and grouped them by cause. Stages 1 and 5 are left out because they are set aside above.</p>
-<p><strong>Draft, not checked yet.</strong> AI made these groups on 30 December 2026. I still have to sort the 47 reviews myself, so there is no agreement score.</p>
-<p id="causeSum"></p>
+<section id="opps" hidden><div class="in"><h2>Why do shared expenses stay open?</h2>
+<div class="flow"><div><b>900</b><span>Splitwise reviews collected</span></div><div><b>356</b><span>kept, because they are about sharing or settling expenses</span></div><div><b>47</b><span>problems read closely, after setting aside adding expenses and paying</span></div><div><b>5</b><span>causes found</span></div></div>
+<p class="lead" id="causeSum"></p>
 <div id="causes"></div>
-<p id="causeNone" class="note"></p>
-<h3 style="margin-top:28px">What these causes can't tell you</h3>
-<p>No review measures how long an expense stayed open because of one of these causes. Reviews also say almost nothing about feelings such as finding it rude to ask for money, because people review the app, not their friends. Only calls and a survey can test both.</p>
-</div></section>
-<section id="how" hidden><div class="in"><h2>How a review becomes an opportunity</h2>
-<p>This follows one real review, PS592, through every step.</p>
-<table><thead><tr><th>Step</th><th>What the engine does</th><th>What happened to PS592</th><th>How it was checked</th></tr></thead><tbody>
+<p class="note" id="causeNote"></p>
+<details><summary>Where the AI and I disagreed</summary><div id="differ"></div></details>
+<details><summary>Why adding expenses and paying were set aside</summary><table id="oppT"><thead><tr><th>Stage</th><th>Blocked reviews</th><th>Can the product change it?</th><th>Link to settling in 7 days</th><th>Decision</th></tr></thead><tbody></tbody></table></details>
+<details><summary>Follow one review through every step</summary><table><thead><tr><th>Step</th><th>What the engine does</th><th>What happened to PS592</th><th>How it was checked</th></tr></thead><tbody>
 <tr><td><strong>1. Gather</strong></td><td>Collects public Play Store reviews: date, stars and text, with no names. 180 Splitwise reviews for each star rating.</td><td>Collected as a 3-star review.</td><td>Sampling every rating equally stops one rating from taking over.</td></tr>
 <tr><td><strong>2. Keep or reject</strong></td><td>AI keeps a review only if it says something about sharing or settling expenses. 356 of 900 were kept.</td><td>Kept.</td><td rowspan="2">Compared with 40 reviews I labelled by hand: 18 of 20 random and 16 of 20 harder ones matched. Two blind checks matched 2 of 10, then 9 of 10.</td></tr>
 <tr><td><strong>3. Label</strong></td><td>AI gives each kept review a stage, a result and the exact words that support it.</td><td>Stage 3 Trusted, Blocked: "there is no way to reconstruction of how this number was created".</td></tr>
-<tr><td><strong>4. Find causes</strong></td><td>AI reads the blocked reviews in full and groups them by what went wrong, across stages.</td><td>"People can't check how the amount was reached", with six other reviews, across stages 3, 6 and 7.</td><td>Not checked yet. I will sort the same 47 reviews myself and compare.</td></tr>
+<tr><td><strong>4. Find causes</strong></td><td>AI reads the blocked reviews in full and groups them by what went wrong, across stages.</td><td>"People can't see how the amount was worked out".</td><td>I sorted the same 47 reviews myself. The AI chose the same cause for 36.</td></tr>
 <tr><td><strong>5. Compare</strong></td><td>Each cause is compared on number of reviews, link to the 7-day metric, and whether the product can change it within the rules.</td><td>Possible link to the metric, and the product can change it.</td><td>Every cause lists its reviews, and any review that says the opposite.</td></tr>
 <tr><td><strong>6. Test with people</strong></td><td>Each cause becomes a question for calls and the survey.</td><td>"Did you check or question the amount before you paid?"</td><td>Research can support a cause or reject it.</td></tr>
-</tbody></table></div></section>
+</tbody></table></details>
+<details><summary>What these causes can't tell you</summary><p>No review measures how long an expense stayed open because of one of these causes. Reviews also say almost nothing about feelings, such as finding it rude to ask for money, because people review the app, not their friends. Only calls and a survey can test both.</p></details>
+</div></section>
 <section id="bias"><div class="in"><h2>How I allow for bias</h2><div class="cols">
 <div><h3>Loud complainers</h3>
 <p>Complainers are over-represented, so my engine probably makes Stage 1 problems (adding an expense) look bigger than they are. To allow for this, I sampled every star rating equally and will compare the result with my calls and survey. This reduces the bias but doesn't remove it. I will not claim that adding an expense is the main reason expenses stay unsettled, or that 90% of expenses get stuck.</p></div>
@@ -244,10 +244,11 @@ const OPP=[['Partly. Limits are a pricing choice.','Weak. Most of these reviews 
 ['No. The brief rules out changing payments or UPI.','Direct, but outside what I can change.','Set aside'],
 ['Yes. Recording happens inside the app.','Direct. A share that is paid but not recorded keeps the expense open.','Explore'],
 ['Yes, by changing how balances are shown and closed.','Direct, but only a few reviews describe it.','Explore']];
-function causes(d){const L=labels(),T=Object.fromEntries(R.map(r=>[r.id,r])),n=k=>d.causes.find(c=>c.k===k).ids.length,x=n('check')+n('wrong')+n('match'),say2=([id,q])=>`"${E(q)}" <span class="note">${E(id)}</span>`;
- $('causeSum').innerHTML=`<strong>The main pattern:</strong> ${x} of the 47 reviews are about the amount itself. People can't check it, don't think it's right, or can't tell what a payment covered. This pattern was hidden before, because it is spread across all five stages.`;
- $('causes').innerHTML=d.causes.map(c=>{const st=[...new Set(c.ids.map(i=>L[i]?.stage))].sort();return`<article class="ans"><div><h3>${E(c.name)}</h3><div class="strip" style="height:14px;margin:8px 0" role="img" aria-label="${c.ids.length} of 47 reviews"><i class="a" style="width:${c.ids.length/47*100}%"></i></div><p class="note"><strong>${c.ids.length} of 47 reviews</strong>, from stage${st.length>1?'s':''} ${st.length>1?st.slice(0,-1).join(', ')+' and '+st.at(-1):st[0]}</p></div><div><p>${E(c.means)}</p><p><strong>In their words:</strong> ${say2(c.q)}</p><p><strong>Against it:</strong> ${c.c?say2(c.c):'No kept review says the opposite. With only a few reviews, that is weak support.'}</p><p><strong>Link to settling in 7 days:</strong> ${E(c.link)}</p><p><strong>Can the product change it?</strong> ${E(c.change)}</p>${c.mine?`<p><strong>My own research so far:</strong> ${E(c.mine)}</p>`:''}<p><strong>Ask next:</strong> ${E(c.next)}</p><details><summary>Read the ${c.ids.length} reviews</summary>${c.ids.map(i=>`<div class="item"><p>${E(T[i]?.text)}</p><span class="note">${E(i)}, stage ${E(L[i]?.stage)}, ${E(T[i]?.stars)} star${T[i]?.stars>1?'s':''}</span></div>`).join('')}</details></div></article>`}).join('');
- $('causeNone').textContent=`${d.none.ids.length} reviews didn't fit a cause. ${d.none.why}`}
+function causes(d){const L=labels(),T=Object.fromEntries(R.map(r=>[r.id,r])),N=Object.fromEntries(d.causes.map(c=>[c.k,c])),x=['wrong','check','match'].reduce((a,k)=>a+N[k].ids.length,0),max=Math.max(...d.causes.map(c=>c.ids.length)),nm=k=>N[k]?N[k].name:'None of these';
+ $('causeSum').textContent=`Almost half of these problems are about the amount itself: ${x} of 47 reviews. People don't trust it, can't check it, or can't tell what they have already paid for.`;
+ $('causes').innerHTML='<div class="cause chead" aria-hidden="true"><span>Cause</span><span>Reviews</span><span>Link to settling in 7 days</span><span>Can the product change it?</span></div>'+d.causes.map(c=>`<details class="crow"><summary><span class="cause"><strong>${E(c.name)}</strong><span class="cbar"><i style="width:${c.ids.length/max*80}%"></i><b>${c.ids.length}</b></span><span data-h="Link to settling in 7 days: ">${E(c.link)}</span><span data-h="Can the product change it? ">${E(c.can)}</span></span></summary><div class="cin"><p>${E(c.why)}</p>${c.mine?`<p><strong>My research so far:</strong> ${E(c.mine)}</p>`:''}<p><strong>Against this:</strong> ${c.c?`"${E(c.c[1])}" <span class="note">${E(c.c[0])}</span>`:'no kept review says the opposite.'}</p><p><strong>To ask in calls:</strong> ${E(c.next)}</p>${c.ids.map(i=>`<div class="item"><p>${light(T[i].text,L[i].quote)}</p><span class="note">${E(i)}, ${E(T[i].stars)} star${T[i].stars>1?'s':''}</span></div>`).join('')}</div></details>`).join('');
+ $('causeNote').textContent=`Choose a cause to read its reviews. AI suggested the five causes. I then sorted all 47 reviews myself, and these counts are mine. The AI had chosen the same cause for ${47-d.differ.length} of 47. ${d.none.length} reviews fitted no cause.`;
+ $('differ').innerHTML=`<p>I had already discussed three of the 47 reviews (PS416, PS504 and PS592) with my AI mentor before sorting, so this was not a fully blind check.</p><table><thead><tr><th>Review</th><th>My choice</th><th>AI's choice</th></tr></thead><tbody>${d.differ.map(([i,a,b])=>`<tr><td>${E(i)}</td><td>${E(nm(a))}</td><td>${E(nm(b))}</td></tr>`).join('')}</tbody></table>`}
 function opps(){const k=Object.values(labels()).filter(x=>x.keep==='yes'&&x.status==='Blocked');$('oppT').tBodies[0].innerHTML=OPP.map((o,i)=>`<tr><td><strong>${i+1}. ${E(ST[i])}</strong></td><td>${k.filter(x=>x.stage===i+1).length}</td>${o.slice(0,2).map(x=>`<td>${E(x)}</td>`).join('')}<td><strong>${o[2]}</strong></td></tr>`).join('')}
 const draw=()=>{chart();opps();examples();compare();list();golden()};
 ['fKeep','fStage','fStatus','fGroup','fStars'].forEach(i=>$(i).onchange=()=>{shown=20;list()});$('fText').oninput=()=>{shown=20;list()};
@@ -263,7 +264,7 @@ draw();
  draw();if(SHOW)try{causes(await get('causes.json'))}catch{$('causes').textContent='The causes could not be loaded. Reload the page.'}})();
 // The Ask and opportunity sections stay hidden until they are approved. Adding ?ask=preview to the address shows them early.
 const LIVE=false,SHOW=LIVE||new URLSearchParams(location.search).get('ask')==='preview',VERD={answered:'Answered from the reviews',partly:'Partly answered from the reviews',cannot:"The reviews can't answer this"};
-$('opps').hidden=$('how').hidden=!SHOW;
+$('opps').hidden=!SHOW;
 if(SHOW)fetch('/api/ask').then(q=>q.ok?q.json():null).then(s=>{if(s?.on)for(const i of ['ask','navAsk','goAsk'])$(i).hidden=false}).catch(()=>{});
 let asking=false;
 async function askNow(q){if(asking||!q)return;asking=true;$('askGo').disabled=true;const m=$('askMsg');m.textContent='Reading the reviews…';
