@@ -4,5 +4,5 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "public",
-  "functions": { "api/ask.js": { "maxDuration": 60 } }
+  "functions": { "api/ask.js": { "maxDuration": 120 } }
 }
