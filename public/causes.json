@@ -28,8 +28,8 @@
     "PS387",
     "PS475"
    ],
-   "say": "Balances show the wrong amount or the wrong person (PS036, PS268, PS452, PS556). Totals stop adding up after a currency change or a deleted payment (PS590, PS717). Others end up working out the final figure by hand (PS001, PS340, PS488, PS760).",
-   "want": "One final figure that takes off what the other person owes you (PS760), the exact amount to send (PS488), the right amount for each person (PS556), and a clear account of how group debts were simplified (PS618)."
+   "say": "Balances show the wrong amount or the wrong person. For some, totals stop adding up after a currency change or a deleted payment. Others end up working out the final figure by hand.",
+   "want": "One clear final figure that takes off what the other person owes them, the right amount for each member, and a clear account of how group debts were simplified."
   },
   {
    "k": "record",
@@ -47,9 +47,9 @@
     "PS109",
     "PS184",
     "PS516",
-    "PS691",
     "PS645",
     "PS563",
+    "PS691",
     "PS151",
     "PS210",
     "PS194",
@@ -58,8 +58,8 @@
     "PS525",
     "PS551"
    ],
-   "say": "The option to record a payment is hard to find or doesn't do what people need (PS074, PS109, PS184). Both people can settle the same item, which creates double entries (PS516). A payment can be marked by mistake (PS691), or not get recorded at all (PS645).",
-   "want": "Let the receiver confirm a payment (PS563), let people undo one (PS691), allow part payments (PS151), let people choose who is paying whom (PS109, PS210), and match payments made in other apps (PS194).",
+   "say": "The option to record a payment is hard to find, or doesn't do what people need. One person found that two people can settle the same item, which creates double entries. Another made a payment that was never recorded.",
+   "want": "Requests include letting the receiver confirm a payment, undoing one made by mistake, part payments, choosing who is paying whom, and matching payments made in other apps.",
    "limit": "Matching payments from other apps may need changes to how payments work, which the brief rules out."
   },
   {
@@ -77,8 +77,8 @@
     "PS681",
     "PS627"
    ],
-   "say": "People can only pay down a whole balance or type in an amount (PS416, PS504). They lose track of how much they have paid for each expense (PS416), and a zero balance doesn't show who paid what (PS467).",
-   "want": "Let people choose which expenses they are settling (PS416, PS504, PS681), and show which ones have been paid off (PS627)."
+   "say": "People can only pay down a whole balance or type in an amount. One lost track of how much they had paid for each expense. Another couldn't see who paid what once the balance was zero.",
+   "want": "To choose which expenses they are settling, and to see which ones have been paid off."
   },
   {
    "k": "check",
@@ -96,8 +96,8 @@
     "PS564",
     "PS086"
    ],
-   "say": "When debts are simplified, people get one number and no way to see how it was worked out (PS592). Reports don't show enough detail for each member (PS564), and labels are unclear on a phone (PS086).",
-   "want": "Show what was added and taken off for each member, and split it by currency (PS564). Make the screen clearer on a phone (PS086)."
+   "say": "One person got a single number after debts were simplified, with no way to see how it was worked out. Another says reports don't show enough detail for each member, and a third found the labels unclear on a phone.",
+   "want": "To see what was added and taken off for each member, split by currency, and a clearer screen on a phone."
   },
   {
    "k": "notice",
@@ -115,8 +115,8 @@
     "PS566",
     "PS576"
    ],
-   "say": "One person got so many alerts that they turned them all off, so friends now have to text them (PS155). Another has to remind people personally (PS566). People without the app can't be notified (PS576).",
-   "want": "Automatic alerts about unpaid balances (PS566), and a way to notify people who don't have the app (PS576).",
+   "say": "One person got so many alerts that they turned them all off, so friends now have to text them. Another has to remind people personally. A third says people without the app can't be notified.",
+   "want": "Automatic alerts about unpaid balances, and a way to notify people who don't have the app.",
    "limit": "The brief rules out automated reminders, so the first request can't be built."
   }
  ],
