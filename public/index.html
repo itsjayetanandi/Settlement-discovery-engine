@@ -61,7 +61,7 @@ dialog{border:0;border-left:1px solid var(--line);background:var(--bg);color:var
 table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}td{display:block;border:0;padding:3px 0}td[data-l]::before{content:attr(data-l) ": ";font-weight:600}td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .askq{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}.askq input{flex:1 1 320px;width:auto}.sugg{display:flex;flex-wrap:wrap;gap:8px}.sugg button{font-weight:400;font-size:14px;text-align:left}
-.turn{border-top:1px solid var(--line);padding:22px 0;margin-top:22px}.turn h3{font-size:19px}.turn ul{list-style:none;margin:14px 0;padding:0;max-width:78ch}.turn li{padding:10px 0;border-top:1px solid var(--line)}.turn li p{margin:0 0 4px;max-width:none}.ids button{padding:6px 0;margin-right:14px;min-height:0}.ids button[aria-expanded=true]{font-weight:700}.src{background:var(--tint);padding:12px 14px;margin:8px 0;font-size:15px}
+.turn{border-top:1px solid var(--line);padding:22px 0;margin-top:22px}.turn h3{font-size:19px}.turn ul{list-style:none;margin:14px 0;padding:0;max-width:78ch}.turn li{padding:10px 0;border-top:1px solid var(--line)}.turn li p{margin:0 0 4px;max-width:none}.cite{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 12px;font-size:15px;color:var(--soft);padding:2px 0}.cite button{padding:0;min-height:26px;text-align:left;color:var(--ink)}.src{grid-column:1/-1;color:var(--ink);border-left:3px solid var(--ink);padding:4px 0 4px 14px;margin:8px 0 12px}.src p{margin:0 0 6px!important}
 [hidden]{display:none!important}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('td:not([data-l])')){const h=c.closest('table').tHead;if(h)c.dataset.l=h.rows[0].cells[c.cellIndex]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <div class="top"><nav aria-label="Page sections"><b>Discovery engine</b><a href="#ask" id="navAsk" hidden>Ask</a><a href="#findings">Nine answers</a><a href="#journey">Journey</a><a href="#bias">Bias and limits</a><a href="#try">Examples</a><a href="#explore">Reviews</a><a href="#check">Accuracy</a><a href="#run">Instructions</a></nav></div>
@@ -90,7 +90,7 @@ table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;borde
 <h3>What was never tested</h3><p>AI also sorted the reviews under the nine questions. There is no accuracy score for that sorting.</p>
 <p><a href="#check" id="auditCheck">See every test and disagreement</a></p><button id="auditX">Close</button></dialog>
 <section id="ask" hidden><div class="in"><h2>Ask the reviews</h2>
-<p>Ask why shared expenses stay unsettled. The answer uses only the 356 Splitwise reviews kept as evidence, and shows which ones it used. If the reviews can't answer, it says so.</p>
+<p>Ask why shared expenses stay unsettled. The answer uses only the 356 Splitwise reviews kept as evidence, and shows the exact words it used. Choose a review ID to read the full review. If the reviews can't answer, it says so.</p>
 <form id="askForm"><label for="askQ">Your question</label><div class="askq"><input id="askQ" maxlength="300" autocomplete="off"><button id="askGo">Ask</button></div></form>
 <div class="sugg" id="sugg" role="group" aria-label="Example questions"><button class="q" type="button">Why do people stop adding expenses?</button><button class="q" type="button">What goes wrong when a group uses two currencies?</button><button class="q" type="button">What do people want from reminders?</button><button class="q" type="button">How long does it take people to pay back?</button></div>
 <p class="msg" id="askMsg" role="status"></p><div id="thread"></div>
@@ -236,12 +236,12 @@ async function askNow(q){if(asking||!q)return;asking=true;$('askGo').disabled=tr
   else if(x.status===422)m.textContent='The AI did not return a usable answer. Try again, or ask it another way.';
   else if(!x.ok)m.textContent='Questions are not available right now. The nine answers below still work.';
   else{const a=await x.json(),d=document.createElement('article');d.className='turn';
-   d.innerHTML=`<h3>${E(q)}</h3><p><strong>${VERD[a.verdict]||''}</strong></p>${a.points.length?`<ul>${a.points.map(p=>`<li><p>${E(p.text)}</p><div class="ids">${p.ids.map(i=>`<button class="t" type="button" data-id="${E(i)}" aria-expanded="false">${E(i)}</button>`).join('')}</div></li>`).join('')}</ul>`:''}${a.gap?`<p><strong>${a.verdict==='cannot'?'Why':'Gap'}:</strong> ${E(a.gap)}</p>`:''}`;
+   d.innerHTML=`<h3>${E(q)}</h3><p><strong>${VERD[a.verdict]||''}</strong></p>${a.points.length?`<ul>${a.points.map(p=>`<li><p>${E(p.text)}</p>${p.sources.map(c=>`<div class="cite"><button class="t" type="button" data-id="${E(c.id)}" data-q="${E(c.quote)}" aria-expanded="false">${E(c.id)}</button><span>"${E(c.quote)}"</span></div>`).join('')}</li>`).join('')}</ul>`:''}${a.gap?`<p><strong>${a.verdict==='cannot'?'Why':'Gap'}:</strong> ${E(a.gap)}</p>`:''}`;
    $('thread').prepend(d);m.textContent='';$('askQ').value=''}
  }catch{m.textContent='The question could not be sent. Check your connection and try again.'}asking=false;$('askGo').disabled=false}
 $('askForm').onsubmit=e=>{e.preventDefault();askNow($('askQ').value.trim())};
 $('sugg').onclick=e=>{const b=e.target.closest('button');if(b&&!asking){$('askQ').value=b.textContent;askNow(b.textContent)}};
-$('thread').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const li=b.closest('li'),open=b.getAttribute('aria-expanded')==='true';li.querySelectorAll('.src').forEach(x=>x.remove());li.querySelectorAll('[data-id]').forEach(x=>x.setAttribute('aria-expanded','false'));if(open)return;
- const v=R.find(x=>x.id===b.dataset.id),s=document.createElement('div');s.className='src';s.textContent=v?`${v.text} (${v.id}, ${v.stars} star${v.stars>1?'s':''})`:'This review could not be loaded.';b.setAttribute('aria-expanded','true');li.append(s)};
+$('thread').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const box=b.closest('.cite'),was=box.querySelector('.src');b.setAttribute('aria-expanded',!was);if(was)return was.remove();
+ const v=R.find(x=>x.id===b.dataset.id),l=labels()[b.dataset.id],s=document.createElement('div');s.className='src';s.innerHTML=v?`<p>${light(v.text,b.dataset.q)}</p><span class="note">${l?`<strong>Stage ${l.stage} ${E(ST[l.stage-1])}, ${E(l.status)}.</strong> `:''}${v.stars} star${v.stars>1?'s':''}, ${E(v.date)}</span>`:'This review could not be loaded.';box.append(s)};
 }
 </script></body></html>
