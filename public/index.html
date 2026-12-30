@@ -223,7 +223,7 @@ const OPP=[['Partly. Limits are a pricing choice.','Weak. Most of these reviews 
 ['Yes, by showing how a balance was worked out.','Unknown. Reviews show that people doubt balances, not that doubt makes them pay later.','Explore'],
 ['Only indirectly. This is mostly up to the group.','Likely strong, but reviews say almost nothing about it. Few reviews does not mean no problem.','Ask in calls'],
 ['No. The brief rules out changing payments or UPI.','Direct, but outside what I can change.','Set aside'],
-['Yes. Recording happens inside the app.','Direct. A share that is paid but not recorded keeps the expense open.','Explore first'],
+['Yes. Recording happens inside the app.','Direct. A share that is paid but not recorded keeps the expense open.','Explore'],
 ['Yes, by changing how balances are shown and closed.','Direct, but only a few reviews describe it.','Explore']];
 function opps(){const k=Object.values(labels()).filter(x=>x.keep==='yes'&&x.status==='Blocked');$('oppT').tBodies[0].innerHTML=OPP.map((o,i)=>`<tr><td><strong>${i+1}. ${E(ST[i])}</strong></td><td>${k.filter(x=>x.stage===i+1).length}</td>${o.slice(0,2).map(x=>`<td>${E(x)}</td>`).join('')}<td><strong>${o[2]}</strong></td></tr>`).join('')}
 const draw=()=>{chart();opps();examples();compare();list();golden()};
