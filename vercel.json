@@ -1,7 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node scripts/check-ask.mjs",
+  "buildCommand": "node scripts/check-ask-groq.mjs",
   "outputDirectory": "public",
-  "functions": { "api/ask.js": { "maxDuration": 60 } }
+  "functions": {
+    "api/ask.js": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/mark.html",
+      "permanent": false
+    }
+  ]
 }
