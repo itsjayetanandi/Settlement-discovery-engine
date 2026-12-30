@@ -1,4 +1,5 @@
 import { ask } from '../lib/ask-gemini.js';
+import { FIELDS } from '../lib/answer.js';
 
 const MAX_CHARS = 300;
 const TRIES = 8;
@@ -31,20 +32,23 @@ export async function POST(request) {
   const origin = request.headers.get('origin');
   if (origin && URL.parse(origin)?.host !== request.headers.get('host')) return reply(403, { error: 'origin' });
 
-  let question;
+  let question, filters, history;
   try {
-    ({ question } = await request.json());
+    ({ question, filters, history } = await request.json());
   } catch {
     return reply(400, { error: 'body' });
   }
   if (typeof question !== 'string' || !question.trim() || question.length > MAX_CHARS) return reply(400, { error: 'question' });
+  // Only short text is passed on. Anything else in the request is ignored.
+  filters = Object.fromEntries(Object.keys(FIELDS).filter((k) => typeof filters?.[k] === 'string' && filters[k].length <= 40).map((k) => [k, filters[k]]));
+  history = (Array.isArray(history) ? history : []).slice(-2).map((h) => String(h?.q ?? '').slice(0, MAX_CHARS)).filter(Boolean);
   if (!process.env.GEMINI_API_KEY || blocked(request)) return reply(503, { error: 'unavailable' });
 
   const ip = (request.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim();
   if (overLimit(ip, Date.now())) return reply(429, { error: 'limit' });
 
   try {
-    const answer = await ask(question.trim());
+    const answer = await ask(question.trim(), { filters, history });
     return answer ? reply(200, answer) : reply(422, { error: 'no answer' });
   } catch (e) {
     // Never log the visitor's question.
