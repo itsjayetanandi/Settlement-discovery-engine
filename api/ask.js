@@ -1,7 +1,9 @@
-import { ask } from '../lib/ask-gemini.js';
+import { ask, detect } from '../lib/ask-gemini.js';
 import { FILTERS } from '../lib/answer.js';
+import { personal } from '../lib/detect.js';
 
 const MAX_CHARS = 300;
+const MAX_STATEMENT = 1000;
 const TRIES = 8;
 const WINDOW_MS = 10 * 60 * 1000;
 
@@ -32,13 +34,16 @@ export async function POST(request) {
   const origin = request.headers.get('origin');
   if (origin && URL.parse(origin)?.host !== request.headers.get('host')) return reply(403, { error: 'origin' });
 
-  let question, filters, history;
+  let question, filters, history, statement;
   try {
-    ({ question, filters, history } = await request.json());
+    ({ question, filters, history, statement } = await request.json());
   } catch {
     return reply(400, { error: 'body' });
   }
-  if (typeof question !== 'string' || !question.trim() || question.length > MAX_CHARS) return reply(400, { error: 'question' });
+  const reading = statement !== undefined;
+  const said = reading ? statement : question;
+  if (typeof said !== 'string' || !said.trim() || said.length > (reading ? MAX_STATEMENT : MAX_CHARS)) return reply(400, { error: 'question' });
+  if (personal(said)) return reply(400, { error: 'personal' });
   // Only short text is passed on. Anything else in the request is ignored.
   filters = Object.fromEntries(FILTERS.filter((k) => typeof filters?.[k] === 'string' && filters[k].length <= 40).map((k) => [k, filters[k]]));
   history = (Array.isArray(history) ? history : []).slice(-2).map((h) => String(h?.q ?? '').slice(0, MAX_CHARS)).filter(Boolean);
@@ -48,10 +53,10 @@ export async function POST(request) {
   if (overLimit(ip, Date.now())) return reply(429, { error: 'limit' });
 
   try {
-    const answer = await ask(question.trim(), { filters, history });
+    const answer = reading ? await detect(said.trim()) : await ask(said.trim(), { filters, history });
     return answer ? reply(200, answer) : reply(422, { error: 'no answer' });
   } catch (e) {
-    // Never log the visitor's question.
+    // Never log what the visitor typed.
     console.error('ask failed', e?.status ?? '', e?.name ?? '');
     return reply(503, { error: 'unavailable' });
   }
