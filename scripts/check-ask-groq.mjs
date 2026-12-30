@@ -18,8 +18,13 @@ else {
         if (i) await wait(PAUSE);
         for (let t = 0; ; t++) {
           try { out.rows.push({ question, answerable, ...(await ask(question)) }); break; }
-          catch (e) { if (t >= 2 || (e.status && e.status !== 429 && e.status < 500)) throw e; await wait(PAUSE); }
+          catch (e) {
+            // The model wrote something that doesn't fit the answer's shape. A visitor would see a failure, so it counts as one.
+            if (e.status === 400 && /json/i.test(e.message)) { out.rows.push({ question, answerable, answer: null, why: e.message }); break; }
+            if (t >= 2 || (e.status && e.status !== 429 && e.status < 500)) throw e; await wait(PAUSE);
+          }
         }
+        if (i === 2 && out.rows.every((r) => !r.answer)) throw Object.assign(new Error(out.rows[2].why ?? 'no answer'), { status: 'first three gave nothing' });
       }
     } catch (e) {
       // The provider's message can name the account, so only the code is kept.
