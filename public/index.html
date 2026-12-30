@@ -61,7 +61,7 @@ dialog{border:0;border-left:1px solid var(--line);background:var(--bg);color:var
 table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}td{display:block;border:0;padding:3px 0}td[data-l]::before{content:attr(data-l) ": ";font-weight:600}td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('td:not([data-l])')){const h=c.closest('table').tHead;if(h)c.dataset.l=h.rows[0].cells[c.cellIndex]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
-<div class="top"><nav aria-label="Page sections"><b>Discovery engine</b><a href="#findings">Nine answers</a><a href="#journey">Journey</a><a href="#bias">Bias and limits</a><a href="#try" id="navTry">Examples</a><a href="#explore">Reviews</a><a href="#check">Accuracy</a><a href="#run">Instructions</a></nav></div>
+<div class="top"><nav aria-label="Page sections"><b>Discovery engine</b><a href="#findings">Nine answers</a><a href="#journey">Journey</a><a href="#bias">Bias and limits</a><a href="#try">Examples</a><a href="#explore">Reviews</a><a href="#check">Accuracy</a><a href="#run">Instructions</a></nav></div>
 <header id="open"><div class="in">
 <div><h1>Reviews show where users hit friction logging and paying expenses, but they can't show when people expect to be paid back or what happens during the 7 days a split stays open.</h1>
 <p class="lim">Group types are also under-reported: 258 of 356 reviews don't name one.</p></div>
@@ -78,7 +78,7 @@ table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;borde
 <div class="rel"><div><span>Random reviews</span><i class="cells" style="--n:18;--t:20"></i><b>18 of 20</b></div><div><span>Harder reviews</span><i class="cells" style="--n:16;--t:20"></i><b>16 of 20</b></div><div><span>Blind check 1</span><i class="cells low" style="--n:2;--t:10"></i><b>2 of 10</b></div><div><span>Blind check 2</span><i class="cells" style="--n:9;--t:10"></i><b>9 of 10</b></div></div>
 <p class="cap">The prompt was the same in both blind checks, so the rise doesn't show that the AI improved. <button class="t" id="auditGo" style="min-height:0;padding:2px 0;font-size:14px;color:var(--ink)">Read the audit note</button></p></div>
 </div>
-<div class="next"><div><p><strong>What I did next:</strong> in my first 3 calls, I asked when people expected to be paid back, and what happened while the expense stayed open.</p><a href="#findings">Read the nine answers</a><a href="#try" id="goTry">See labelled examples</a></div></div>
+<div class="next"><div><p><strong>What I did next:</strong> in my first 3 calls, I asked when people expected to be paid back, and what happened while the expense stayed open.</p><a href="#findings">Read the nine answers</a><a href="#try">See labelled examples</a></div></div>
 </div></header>
 <dialog id="audit" aria-labelledby="auditT"><h2 id="auditT">Audit note</h2>
 <h3>Labels can shift between runs</h3><p>With the same prompt, PS061 moved from Stage 7 to Stage 5. PS043 and PS130 moved from kept to rejected.</p>
@@ -103,13 +103,8 @@ table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;borde
 <details style="margin-top:24px"><summary>What searched, read and kept mean</summary><p><strong>Searched</strong> covers 45,000 reviews of Google Pay, PhonePe and BHIM (15,000 each) that a scraper checked for keywords about splitting, plus 900 Splitwise reviews and 599 from seven other splitting apps. Only 104 of the 45,000 matched a keyword.</p>
 <p><strong>Read by AI</strong> covers the 900 Splitwise reviews labelled by this engine, and 703 reviews from the ten other apps, which were read separately to judge whether each app was useful.</p>
 <p><strong>Used as evidence</strong> is the 356 Splitwise reviews this engine kept and 18 Google Pay reviews. AI chose the Google Pay reviews, and I read and kept all 18. The journey, the review list and the accuracy tests use Splitwise reviews only.</p></details></div></section>
-<section id="try"><div class="in"><h2 id="tryT">See how the engine labels a review</h2><div id="tryGrid"><div id="box" hidden>
-<p>Paste one review or comment about sharing expenses. Leave out names, phone numbers and payment details. You don't need an account. </p>
-<p><strong>This box uses GPT-OSS 120B,</strong> an open AI model from OpenAI, run by a company called Groq. Groq says it doesn't keep your text by default, but may log it for up to 30 days to fix errors or investigate abuse. This site does not save it.</p>
-<label for="mine">Text to label</label><textarea id="mine" rows="6" maxlength="3000"></textarea>
-<div class="row"><button id="mineGo" disabled>Label this text</button></div>
-<p class="msg" id="mineMsg" role="status"></p><div id="mineOut"></div><p class="note"><span id="gemLine">This model has not been scored against the hand-made labels yet.</span> The saved labels on this page were made by Claude, with the same instructions.</p></div>
-<div><h3>Saved examples</h3><p>These are real reviews with the labels the engine gave them.</p><div id="ex"></div></div></div></div></section>
+<section id="try"><div class="in"><h2>See how the engine labels a review</h2>
+<p>These are real reviews with the labels the AI gave them. The marked words are the ones it copied to support each label. This page shows saved results and does not label new text.</p><div id="ex"></div></div></section>
 <section id="explore"><div class="in"><h2>Explore the 900 Splitwise reviews</h2>
 <div class="filters"><div><label for="fKeep">Relevance</label><select id="fKeep"><option value="">All reviews</option><option value="yes">Kept</option><option value="no">Rejected</option><option value="none">Not labelled yet</option></select></div>
 <div><label for="fStage">Stage</label><select id="fStage"><option value="">Any stage</option></select></div>
@@ -120,7 +115,7 @@ table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;borde
 <details><summary>Compare groups, payment and needs</summary><p id="cmpnote"></p><div id="cmp"></div></details></div></section>
 <section id="check"><div class="in"><h2>How often does the AI agree with a person?</h2>
 <p>Two test sets of 20 reviews and two blind checks of 10 are labelled by hand and scored separately. The AI receives only each review's ID and text, never the hand-made labels.</p>
-<div id="golden"></div><div id="boxtest"></div></div></section>
+<div id="golden"></div></div></section>
 <section id="run"><div class="in"><h2>Instructions given to the AI</h2>
 <p>The reviews were labelled by an AI model, Claude, using the instructions below. This page shows the results saved on 28 December 2026.</p><details><summary>Show the labelling instructions</summary><pre id="ins">The instructions are loading.</pre>
 <h3>Text added after the instructions</h3><pre id="fixed"></pre></details></div></section>
@@ -144,17 +139,6 @@ ST.forEach((s,i)=>$('fStage').add(new Option(`${i+1}. ${s}`,i+1)));
 const NS='not stated',GR=['trip','flatmates','couple','colleagues','family','several named','other',NS],SE=['in app','UPI','cash','other',NS];
 GR.forEach(g=>$('fGroup').add(new Option(g[0].toUpperCase()+g.slice(1),g)));
 const norm=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim().toLowerCase();
-// Turns a raw answer into checked rows. Problems are recorded, never corrected silently.
-function clean(items,raw){const by={};(Array.isArray(raw)?raw:[raw]).forEach(o=>{if(o&&o.id!=null)by[String(o.id)]=o});
- return items.map(r=>{const o=by[r.id];if(!o)return{id:r.id,keep:null,stage:null,status:null,quote:'',group:NS,settled:NS,need:NS,flag:'No label returned'};
-  const keep=/^yes$/i.test(o.keep)?'yes':/^no$/i.test(o.keep)?'no':null,n=Number(o.stage),stage=o.stage!=null&&Number.isInteger(n)&&n>=1&&n<=7?n:null;
-  const status=/^works$/i.test(o.status)?'Works':/^blocked$/i.test(o.status)?'Blocked':null,quote=String(o.quote??'').slice(0,600),f=[];
-  if(!keep)f.push('Relevance missing');
-  if(keep==='yes'){if(!stage)f.push('Stage missing');if(!status)f.push('Result missing');if(!quote.trim())f.push('No supporting words');else if(!norm(r.text).includes(norm(quote)))f.push('Supporting words are not in the review')}
-  if(keep==='no'&&(stage||status))f.push('Rejected but still given a stage or result');
-  const one=(v,set,name)=>{const x=set.find(y=>y.toLowerCase()===String(v??'').trim().toLowerCase());if(!x)f.push(name+' missing or not on the list');return x||NS};
-  const group=one(o.group,GR,'Group type'),settled=one(o.settled,SE,'How settled'),need=String(o.need??'').replace(/\s+/g,' ').trim().slice(0,120)||NS;if(!String(o.need??'').trim())f.push('Need missing');
-  return{id:r.id,keep,stage,status,quote,group,settled,need,flag:f.join('; ')}})}
 const say=l=>!l?'Not labelled yet':l.keep==='yes'?`Kept, stage ${l.stage??'?'}${l.stage?' '+ST[l.stage-1]:''}, ${l.status??'result missing'}`:l.keep==='no'?'Rejected':'No usable label';
 const extra=l=>l&&(l.keep==='yes'||[l.group,l.settled,l.need].some(x=>x&&x!==NS))?`<p class="note">Group: ${E(l.group||NS)}. Settled: ${E(l.settled||NS)}. Need: ${E(l.need||NS)}.</p>`:'';
 function light(t,q){const i=q?t.toLowerCase().indexOf(q.toLowerCase()):-1;return i<0?E(t):E(t.slice(0,i))+'<mark>'+E(t.slice(i,i+q.length))+'</mark>'+E(t.slice(i+q.length))}
@@ -208,9 +192,6 @@ function blindBlock(z){const G=ALL.filter(g=>g.set===z.k),L=labels(),head=`<h2>$
 function golden(){$('cmpnote').innerHTML=main.runs().some(r=>r.instructions===cfg)?'<strong>Check the accuracy first.</strong> The targeted 20 test scores these three fields separately. Read the reviews behind a count before relying on it.':'<strong>Untested labels.</strong> These three fields have not been compared with hand-made labels yet. Read the reviews behind a count before relying on it.';
  const was=new Set([...document.querySelectorAll('.set[open]')].map(x=>x.id)),box=(z,h)=>{const i=h.indexOf('</h2>')+5,m=h.match(/<b>(\d+ of \d+)<\/b>/);return`<details class="set" id="set-${z.k}"${was.has('set-'+z.k)?' open':''}><summary>${h.slice(0,i)}<span>${m?m[1]+' match':'No score yet'}</span></summary><div>${h.slice(i)}</div></details>`};
  $('golden').innerHTML=SETS.map(z=>box(z,setBlock(z))).join('')+BL.map(z=>box(z,blindBlock(z))).join('')}
-function boxScores(){const S=SETS.map(z=>{const G=z.rows(),items=G.map(g=>R.find(x=>x.id===g.id));return{z,G,s:score({rows:clean(items,gem.sets[z.k]).map(x=>({...x,flag:coreFlag(x)}))},G)}}),[t,n]=S.map(x=>`${x.s.all} of ${x.s.n}`);
- $('gemLine').textContent=`In its own test, this model matched my labels on ${n} random reviews and ${t} harder ones.`;
- $('boxtest').innerHTML=`<details class="set" id="set-box"><summary><h2>GPT-OSS 120B, used only in the Try it box</h2><span>${n} random, ${t} targeted match</span></summary><div><p>GPT-OSS 120B, run by Groq, labelled the same 40 reviews with the same instructions, ${gem.batch} at a time, in one test on ${E(new Date(gem.at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))}. It received only each review's ID and text. Every finding and label elsewhere on this page comes from Claude, so these scores don't change them. Scored on relevance, stage and result only. Model: ${E(gem.model)}.</p>${S.map(x=>`<h3>${x.z.name}</h3>${scoreHtml(x.s,x.G)}`).join('')}</div></details>`}
 const TIP=['Public Play Store reviews were collected with a scraper: date, stars and text only, with no names or photos. For Splitwise, 180 reviews were taken for each star rating.','Three payment apps were filtered by keyword first. An app was dropped if fewer than 10 of its first 100 reviews were useful. Then each Splitwise review was kept or rejected.','AI labels each kept review with one of seven stages, Works or Blocked, group type, payment method and need, and copies the words that support the label.','I labelled 40 reviews by hand, then 20 more as blind checks, and compared them with the AI. The page also flags any quote that is not in the review.','For Splitwise, every star rating is sampled equally because complainers post more. The results still have to be compared with calls and a survey.','Nine questions get an answer, a strength rating, a gap and the reviews behind them.'];
 {const box=$('steps'),tip=$('tip'),bs=[...box.querySelectorAll('button')];let pin=-1;
  const show=i=>{bs.forEach((b,j)=>b.setAttribute('aria-expanded',j===i));tip.hidden=i<0;if(i<0)return;tip.textContent=TIP[i];tip.style.top=bs[i].offsetTop+bs[i].offsetHeight+8+'px';tip.style.left=Math.max(0,Math.min(bs[i].offsetLeft,box.clientWidth-tip.offsetWidth))+'px'};
@@ -235,16 +216,6 @@ draw();
  try{[R,ALL]=await Promise.all([get('reviews.json'),get('golden.json')])}catch{loadErr='The reviews could not be loaded. Reload the page.'}
  try{findings(await get('findings.json'))}catch{$('fs').textContent='The findings could not be loaded. Reload the page.'}
  try{const s=await get('saved.json');cfg=s.cfg;runs=s.runs.sort((a,b)=>b.at-a.at);full=Object.fromEntries(Object.entries(s.full).map(([k,b])=>[k,{...b,instructions:cfg}]));$('ins').textContent=cfg}catch{loadErr=loadErr||'The labels could not be loaded. Reload the page.';$('ins').textContent='The instructions could not be loaded. Reload the page.'}
- draw();try{gem=await get('box-tests.json');boxScores()}catch{}})();
-let gem=null;const busy=b=>{$('mineGo').disabled=b||!$('mine').value.trim()};
-$('mine').oninput=()=>busy(false);busy(false);
-fetch('/api/label').then(q=>q.ok?q.json():null).then(s=>{if(!s?.on)return;$('box').hidden=false;$('tryGrid').className='two';$('tryT').textContent='Try it on your own text';$('navTry').textContent='Try it';$('goTry').textContent='Try the engine'}).catch(()=>{});
-$('mineGo').onclick=async()=>{const m=$('mineMsg'),t=$('mine').value.trim();if(!t)return;m.textContent='Reading your text…';$('mineOut').textContent='';busy(true);
- try{const q=await fetch('/api/label',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:t})});
-  if(q.status===429)m.textContent='You have used your tries for now. Wait 10 minutes and try again.';
-  else if(q.status===422)m.textContent='The AI did not return a usable label for this text. Try again, or try different text.';
-  else if(!q.ok)m.textContent='The box is not available right now. The saved examples still work.';
-  else{const[l]=clean([{id:'TRY',text:t}],(await q.json()).labels);m.textContent=say(l);$('mineOut').innerHTML=`<p>${light(t,l.quote)}</p>${extra(l)}${l.flag?`<p class="note">Check: ${E(l.flag)}</p>`:''}`}
- }catch{m.textContent='The box could not be reached. Check your connection and try again.'}busy(false)};
+ draw()})();
 }
 </script></body></html>
