@@ -6,7 +6,7 @@ import { QUESTIONS } from '../lib/check-questions.js';
 import { STATEMENTS } from '../lib/check-statements.js';
 
 const file = new URL('../public/ask-check.json', import.meta.url);
-const GAP = Number(process.env.CHECK_GAP_MS ?? 13_000); // keeps under about 5 questions a minute
+const GAP = Number(process.env.CHECK_GAP_MS ?? 8_000); // keeps under 250,000 tokens a minute
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 if (fs.existsSync(file)) console.log('Ask check: using the saved result.');
 else {
@@ -35,4 +35,5 @@ else {
   }
   fs.writeFileSync(file, JSON.stringify(out));
   console.log('Ask check:', out.status);
+  if (out.status === 'no key') process.exit(1); // the build fails, so a missing key is easy to see
 }
