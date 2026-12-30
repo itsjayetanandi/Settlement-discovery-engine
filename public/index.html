@@ -103,6 +103,10 @@ table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;borde
 <p><strong>These are not drop-off rates.</strong> Reviews can't show how many expenses reach each stage. They show where people wrote about a problem, or about something that works. This part uses the Splitwise reviews only.</p>
 <p class="note"><i class="key a"></i>Blocked &nbsp; <i class="key" style="background:var(--soft)"></i>Works</p>
 <div id="chart"></div><p id="chartnote" class="note"></p></div></section>
+<section id="opps" hidden><div class="in"><h2>Which problems could move the 7-day metric?</h2>
+<p>The most common complaint is not always the best opportunity. For each stage, this compares how many kept Splitwise reviews report a problem, whether the product can change it within the brief's rules, and how it connects to settling within 7 days.</p>
+<table id="oppT"><thead><tr><th>Stage</th><th>Blocked reviews</th><th>Can the product change it?</th><th>Link to settling in 7 days</th><th>Decision</th></tr></thead><tbody></tbody></table>
+<p><strong>What this suggests:</strong> once stages 1 and 5 are set aside, recording a payment has the most reported problems. The remaining counts are small, so they can't rank the stages by size. My calls and survey have to decide.</p></div></section>
 <section id="bias"><div class="in"><h2>How I allow for bias</h2><div class="cols">
 <div><h3>Loud complainers</h3>
 <p>Complainers are over-represented, so my engine probably makes Stage 1 problems (adding an expense) look bigger than they are. To allow for this, I sampled every star rating equally and will compare the result with my calls and survey. This reduces the bias but doesn't remove it. I will not claim that adding an expense is the main reason expenses stay unsettled, or that 90% of expenses get stuck.</p></div>
@@ -214,7 +218,15 @@ function compare(){const L=labels(),k=Object.values(L).filter(x=>x.keep==='yes')
  $('cmp').innerHTML=`<p class="note">Based on ${k.length} kept reviews.</p><h3>Group type</h3>${bars('group',GR)}<h3>How people settled</h3>${bars('settled',SE)}
  <h3>Group type by stage</h3><div><table><thead><tr><th>Group</th>${ST.map((x,i)=>`<th>Stage ${i+1}</th>`).join('')}</tr></thead><tbody>${GR.map(g=>`<tr><td>${E(cap(g))}</td>${ST.map((_,i)=>`<td>${k.filter(x=>(x.group||NS)===g&&x.stage===i+1).length}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
  <h3>Needs</h3><p class="note">Only identical phrases are counted together, so similar needs may appear on separate rows.</p><div id="needs">${needs('Blocked: what is missing','Unmet needs, from kept reviews where the stage was blocked.',k.filter(x=>x.status==='Blocked'))}${needs('Works: what people value','Things that already work. These are not unmet needs.',k.filter(x=>x.status==='Works'))}${needs('Rejected reviews','Outside the relevance rule, so not evidence about settling.',Object.values(L).filter(x=>x.keep==='no'))}${k.some(x=>!x.status)?needs('No usable result','Kept, but the AI did not say whether it works or is blocked.',k.filter(x=>!x.status)):''}</div>`}
-const draw=()=>{chart();examples();compare();list();golden()};
+const OPP=[['Partly. Limits are a pricing choice.','Weak. Most of these reviews are about the free daily limit, and an expense that is never added is not counted in the metric.','Set aside'],
+['Yes, but not with automated reminders.','Possible. 10 Google Pay reviews also say unpaid splits are hard to find.','Explore'],
+['Yes, by showing how a balance was worked out.','Unknown. Reviews show that people doubt balances, not that doubt makes them pay later.','Explore'],
+['Only indirectly. This is mostly up to the group.','Likely strong, but reviews say almost nothing about it. Few reviews does not mean no problem.','Ask in calls'],
+['No. The brief rules out changing payments or UPI.','Direct, but outside what I can change.','Set aside'],
+['Yes. Recording happens inside the app.','Direct. A share that is paid but not recorded keeps the expense open.','Explore first'],
+['Yes, by changing how balances are shown and closed.','Direct, but only a few reviews describe it.','Explore']];
+function opps(){const k=Object.values(labels()).filter(x=>x.keep==='yes'&&x.status==='Blocked');$('oppT').tBodies[0].innerHTML=OPP.map((o,i)=>`<tr><td><strong>${i+1}. ${E(ST[i])}</strong></td><td>${k.filter(x=>x.stage===i+1).length}</td>${o.slice(0,2).map(x=>`<td>${E(x)}</td>`).join('')}<td><strong>${o[2]}</strong></td></tr>`).join('')}
+const draw=()=>{chart();opps();examples();compare();list();golden()};
 ['fKeep','fStage','fStatus','fGroup','fStars'].forEach(i=>$(i).onchange=()=>{shown=20;list()});$('fText').oninput=()=>{shown=20;list()};
 $('more').onclick=()=>{shown+=20;list()};
 $('copy').onclick=async()=>{const q=s=>'"'+String(s??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';const c=[['ID','Date','Stars','Review','Keep','Stage','Result','Supporting words','Group type','How settled','Need','Check'],...pick().map(({r,l})=>[r.id,r.date,r.stars,r.text,l?.keep,l?.stage,l?.status,l?.quote,l?.group,l?.settled,l?.need,l?.flag])].map(a=>a.map(q).join(',')).join('\n');
@@ -226,9 +238,10 @@ draw();
  try{findings(await get('findings.json'))}catch{$('fs').textContent='The findings could not be loaded. Reload the page.'}
  try{const s=await get('saved.json');cfg=s.cfg;runs=s.runs.sort((a,b)=>b.at-a.at);full=Object.fromEntries(Object.entries(s.full).map(([k,b])=>[k,{...b,instructions:cfg}]));$('ins').textContent=cfg}catch{loadErr=loadErr||'The labels could not be loaded. Reload the page.';$('ins').textContent='The instructions could not be loaded. Reload the page.'}
  draw()})();
-// The Ask section stays hidden until it is approved. Adding ?ask=preview to the address shows it early.
-const ASK_LIVE=false,VERD={answered:'Answered from the reviews',partly:'Partly answered from the reviews',cannot:"The reviews can't answer this"};
-if(ASK_LIVE||new URLSearchParams(location.search).get('ask')==='preview')fetch('/api/ask').then(q=>q.ok?q.json():null).then(s=>{if(s?.on)for(const i of ['ask','navAsk','goAsk'])$(i).hidden=false}).catch(()=>{});
+// The Ask and opportunity sections stay hidden until they are approved. Adding ?ask=preview to the address shows them early.
+const LIVE=false,SHOW=LIVE||new URLSearchParams(location.search).get('ask')==='preview',VERD={answered:'Answered from the reviews',partly:'Partly answered from the reviews',cannot:"The reviews can't answer this"};
+$('opps').hidden=!SHOW;
+if(SHOW)fetch('/api/ask').then(q=>q.ok?q.json():null).then(s=>{if(s?.on)for(const i of ['ask','navAsk','goAsk'])$(i).hidden=false}).catch(()=>{});
 let asking=false;
 async function askNow(q){if(asking||!q)return;asking=true;$('askGo').disabled=true;const m=$('askMsg');m.textContent='Reading the reviews…';
  try{const x=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:q})});

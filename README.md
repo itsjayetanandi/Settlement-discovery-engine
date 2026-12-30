@@ -8,6 +8,6 @@ Sorts public Splitwise reviews by where a shared expense gets stuck on the way t
 
 ## Settings (Vercel)
 
-The Ask section stays hidden until `ASK_LIVE` in `public/index.html` is `true` and the environment variable `ANTHROPIC_API_KEY` is set. Never put the key in this repository.
+The Ask and opportunity sections stay hidden until `LIVE` in `public/index.html` is `true`. The Ask section also needs the environment variable `ANTHROPIC_API_KEY`. Never put the key in this repository.
 
 Keep auto-reload off in the Claude Console. Requests past the prepaid credit are then refused, not charged.
