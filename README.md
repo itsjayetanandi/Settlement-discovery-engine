@@ -8,4 +8,4 @@ Sorts public Splitwise reviews by where a shared expense gets stuck on the way t
 
 ## Settings (Vercel)
 
-AI answers stay off until `ASK` in `public/app.js` is `true`. They also need the environment variable `GEMINI_API_KEY`. Never put the key in this repository.
+On the live site, AI reads typed statements, and questions use a word search. AI answers to questions failed the check on 31 December 2026, so `api/ask.js` refuses them in production. On a preview deployment, add `?ask=preview` to try them. Both need the environment variable `GEMINI_API_KEY`. Never put the key in this repository.
