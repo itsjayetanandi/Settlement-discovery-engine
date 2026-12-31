@@ -25,7 +25,7 @@ const reply = (status, body) =>
 const PAID_ONLY = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB'.split(' '));
 const blocked = (request) => PAID_ONLY.has(request.headers.get('x-vercel-ip-country'));
 
-// AI answers to questions failed the check on 31 Dec, so the live site doesn't offer them. Typed statements passed.
+// AI answers to questions failed three checks, the last on 31 Dec, so the live site doesn't offer them. Typed statements passed.
 const QUESTIONS = process.env.VERCEL_ENV !== 'production';
 
 // Tells the page which AI features it can offer. Both are off until a key is set.
