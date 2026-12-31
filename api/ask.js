@@ -25,9 +25,13 @@ const reply = (status, body) =>
 const PAID_ONLY = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB'.split(' '));
 const blocked = (request) => PAID_ONLY.has(request.headers.get('x-vercel-ip-country'));
 
-// Tells the page whether to show the box. It stays hidden until a key is set.
+// AI answers to questions failed the check on 31 Dec, so the live site doesn't offer them. Typed statements passed.
+const QUESTIONS = process.env.VERCEL_ENV !== 'production';
+
+// Tells the page which AI features it can offer. Both are off until a key is set.
 export function GET(request) {
-  return reply(200, { on: Boolean(process.env.GEMINI_API_KEY) && !blocked(request) });
+  const on = Boolean(process.env.GEMINI_API_KEY) && !blocked(request);
+  return reply(200, { statements: on, questions: on && QUESTIONS });
 }
 
 export async function POST(request) {
@@ -47,7 +51,7 @@ export async function POST(request) {
   // Only short text is passed on. Anything else in the request is ignored.
   filters = Object.fromEntries(FILTERS.filter((k) => typeof filters?.[k] === 'string' && filters[k].length <= 40).map((k) => [k, filters[k]]));
   history = (Array.isArray(history) ? history : []).slice(-2).map((h) => String(h?.q ?? '').slice(0, MAX_CHARS)).filter(Boolean);
-  if (!process.env.GEMINI_API_KEY || blocked(request)) return reply(503, { error: 'unavailable' });
+  if (!process.env.GEMINI_API_KEY || blocked(request) || (!reading && !QUESTIONS)) return reply(503, { error: 'unavailable' });
 
   const ip = (request.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim();
   if (overLimit(ip, Date.now())) return reply(429, { error: 'limit' });
@@ -58,6 +62,7 @@ export async function POST(request) {
   } catch (e) {
     // Never log what the visitor typed.
     console.error('ask failed', e?.status ?? '', e?.name ?? '');
-    return reply(503, { error: 'unavailable' });
+    const busy = e?.status === 429 || e?.status >= 500 || e?.name === 'TimeoutError';
+    return reply(503, { error: busy ? 'busy' : 'unavailable' });
   }
 }
